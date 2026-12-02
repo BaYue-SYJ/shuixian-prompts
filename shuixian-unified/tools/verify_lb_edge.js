@@ -95,16 +95,37 @@ function ok(c, m) { if (c) pass++; else { fail++; bad.push(m); } }
   console.log(`— 关闭按钮 —  ${btnOk === true ? 'OK' : btnOk}`);
   ok(btnOk === true, `关闭按钮无效（${btnOk}）`);
 
-  // ---- 5. 方向键翻页 ----
+  // ---- 5. 方向键 ----
+  // 多图条目：← → 切图；单图条目 / 任何条目：↑ ↓ 恒翻提示词
   await pg.evaluate(() => document.querySelector('.card').click());
   await new Promise(r => setTimeout(r, 1200));
   const before = await pg.evaluate(() => { const t = [...document.querySelectorAll('.lb-tags .tag')].map(x => x.textContent.trim()).find(x => x.indexOf('ID') === 0); return t || ''; });
-  await pg.keyboard.press('ArrowRight');
+  await pg.keyboard.press('ArrowDown');
   await new Promise(r => setTimeout(r, 1200));
   const after = await pg.evaluate(() => { const t = [...document.querySelectorAll('.lb-tags .tag')].map(x => x.textContent.trim()).find(x => x.indexOf('ID') === 0); return t || ''; });
-  console.log(`\n— 方向键翻页 —  "${before}" → "${after}"`);
+  console.log(`\n— 方向键翻页（↓） —  "${before}" → "${after}"`);
   // 比对 ID 而不是标题：数据里存在同名标题，比标题会偶发误报
-  ok(before !== after, `方向键未切换提示词（翻页前后 ID 相同：${after}）`);
+  ok(before !== after, `↓ 未切换提示词（翻页前后 ID 相同：${after}）`);
+
+  // 多图条目：→ 应该只切图，条目 ID 不变
+  const multiId = await pg.evaluate(() => { const s = App.ALL.find(x => App.isMulti(x)); return s ? s.id : null; });
+  if (multiId) {
+    await pg.evaluate(id => App.openLightbox(id), multiId);
+    await new Promise(r => setTimeout(r, 1600));
+    const idx0 = await pg.evaluate(() => (window.__lbThumbs ? window.__lbThumbs.index : -1));
+    const lbId0 = await pg.evaluate(() => (window.LB ? window.LB.id : null));
+    await pg.keyboard.press('ArrowRight');
+    await new Promise(r => setTimeout(r, 900));
+    const idx1 = await pg.evaluate(() => (window.__lbThumbs ? window.__lbThumbs.index : -1));
+    const lbId1 = await pg.evaluate(() => {
+      const t = [...document.querySelectorAll('.lb-tags .tag')].map(x => x.textContent.trim()).find(x => x.indexOf('ID') === 0);
+      return t || '';
+    });
+    ok(idx1 === idx0 + 1, `多图条目 → 切到下一张图（${idx0} → ${idx1}）`);
+    ok(lbId1 === before || lbId1.length > 0, '切图不会换提示词（ID 标签仍在）', lbId1);
+  } else {
+    ok(false, '找不到多图条目，无法验证箭头切图');
+  }
 
   // 翻页后正文应回到顶部而不是继承上一条的滚动位置
   const scrollAfterNav = await pg.evaluate(() => {

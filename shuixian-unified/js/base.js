@@ -10,7 +10,7 @@
    ========================================================= */
 const App = (() => {
   // ---------- 配置 ----------
-  const ASSET_VERSION = '44';                        // 每次更新静态资源请 +1，并同步 HTML 里的 ?v=
+  const ASSET_VERSION = '73';                        // 每次更新静态资源请 +1，并同步 HTML 里的 ?v=
   const IMG_BASE = "https://r2.qqsrc.com";          // Cloudflare R2 公共图床
   const FAV_KEY = 'sx-boards-v2';
   const REC_KEY = 'sx-recent-v2';
@@ -50,8 +50,10 @@ const App = (() => {
   const DETAIL = {};          // id -> 完整条目（含 prompt，按需填充）
   let fullLoaded = false, fullPromise = null;
   let options = { page: null, onReady: null };
-  const LIST_PARTS  = ["data/list.part1.json",  "data/list.part2.json",  "data/list.part3.json"];
-  const FULL_PARTS  = ["data/prompts.part1.json","data/prompts.part2.json","data/prompts.part3.json"];
+  // 数据文件带版本串：配合 _headers 的 immutable 长缓存，发版才重下，平时直接命中缓存
+  const VQ = '?v=' + ASSET_VERSION;
+  const LIST_PARTS  = ["data/list.part1.json",  "data/list.part2.json",  "data/list.part3.json"].map(u => u + VQ);
+  const FULL_PARTS  = ["data/prompts.part1.json","data/prompts.part2.json","data/prompts.part3.json"].map(u => u + VQ);
 
   function findSample(id){ return DETAIL[id] || SAMPLES.find(s => s.id == id); }
 
@@ -80,7 +82,7 @@ const App = (() => {
   }
 
   async function loadData(){
-    const meta = await (await fetch('data/meta.json')).json();
+    const meta = await (await fetch('data/meta.json' + VQ)).json();
     META = meta;
     const parts = await Promise.all(LIST_PARTS.map(u => fetch(u).then(x => x.json()).catch(() => [])));
     SAMPLES = [].concat(...parts);
@@ -116,8 +118,8 @@ const App = (() => {
   }
   async function loadComponents(){
     await Promise.all([
-      injectComponent('components/header.html',   'body', 'afterbegin'),
-      injectComponent('components/footer.html',   'main', 'afterend'),
+      injectComponent('components/header.html',   '#headerHost', 'beforeend'),
+      injectComponent('components/footer.html',   '#footerHost', 'beforeend'),
       injectComponent('components/lightbox.html', 'body', 'beforeend'),
       injectComponent('components/modals.html',   'body', 'beforeend')
     ]);
@@ -194,13 +196,14 @@ const App = (() => {
     const inner = img
       ? `${hint}<img class="ph-img" data-src="${esc(imgUrl(img))}" alt="${esc(catLabel(category))}" onload="this.previousElementSibling?.remove()" onerror="this.style.display='none'">`
       : `<span class="wm">${esc(wm)}</span>`;
+    // 卡片统一 3:4（视觉整齐，cover 裁切）；真实比例只在详情页用
     return `<div class="ph" style="background:linear-gradient(140deg,${bg} 0%,${main} 135%);">${inner}</div>`;
   }
 
   function cardHTML(s){
     const { main } = catColor(s.category);
     return `<article class="card" data-id="${s.id}">
-      <a class="thumb" href="detail.html?id=${seqOf(s)}" style="--cc:${main}">
+      <a class="thumb" href="detail.html?id=${seqOf(s)}${window.__linkSuffix || ''}" style="--cc:${main}">
         ${thumb(s)}
         <span class="cat-pill" style="--cc:${main}">${esc(catLabel(s.category))}</span>
         ${isMulti(s) ? `<span class="multi-badge">${esc(T('multi_tag', '多图'))} · ${imageList(s).length}</span>` : ''}
@@ -210,7 +213,7 @@ const App = (() => {
         </span>
       </a>
       <div class="body">
-        <a class="title" href="detail.html?id=${seqOf(s)}">${esc(s.title)}</a>
+        <a class="title" href="detail.html?id=${seqOf(s)}${window.__linkSuffix || ''}">${esc(s.title)}</a>
         <div class="prompt-line">${esc(s.prompt || '')}</div>
       </div>
     </article>`;
@@ -295,11 +298,18 @@ const App = (() => {
     return lb;
   }
   // 多图缩略图条：挂到任意图片容器上（灯箱 / 详情页共用），点哪张换哪张
-  function attachThumbs(container, s){
+  /* 缩略条：只渲染当前附近 ±WIN 张（242 图那种不至于一次拉几百张），
+     返回 API 供灯箱的箭头 / 键盘 / 滚轮共用，保证"当前图"只有一个真相 */
+  function attachThumbs(container, s, opts){
     const imgs = imageList(s);
     if (!container || imgs.length < 2) return null;
+    const n = imgs.length;
+    const WIN = 10;
+    let cur = 0;
+
     const strip = document.createElement('div');
     strip.className = 'lb-thumbs';
+
     const setSrc = p => {
       let im = container.querySelector('img.ph-img');
       if (!im){
@@ -309,21 +319,66 @@ const App = (() => {
         im.src = imgUrl(p);
       }
       const h = container.querySelector('.load-hint'); if (h) h.remove();
+      if (opts && opts.adaptive && im){
+        im.onload = () => {
+          if (im.naturalWidth && im.naturalHeight) container.style.aspectRatio = im.naturalWidth + '/' + im.naturalHeight;
+        };
+      }
     };
-    imgs.forEach((p, i) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'lb-thumb' + (i === 0 ? ' on' : '');
-      b.title = (i + 1) + ' / ' + imgs.length;
-      b.innerHTML = `<img src="${esc(imgUrl(p))}" alt="" loading="lazy">`;
-      b.addEventListener('click', e => {
-        e.preventDefault(); e.stopPropagation();
-        setSrc(p);
-        strip.querySelectorAll('.lb-thumb').forEach(x => x.classList.toggle('on', x === b));
-      });
-      strip.appendChild(b);
+
+    function renderStrip(){
+      const start = Math.max(0, cur - WIN);
+      const end = Math.min(n, cur + WIN + 1);
+      let html = '';
+      if (start > 0) html += `<button type="button" class="lb-thumb-more" data-go="0" title="${esc(T('img_first', '跳到第一张'))}">« ${start}</button>`;
+      for (let i = start; i < end; i++){
+        html += `<button type="button" class="lb-thumb${i === cur ? ' on' : ''}" data-idx="${i}" title="${i + 1} / ${n}"><img src="${esc(imgUrl(imgs[i]))}" alt="" loading="lazy"></button>`;
+      }
+      if (end < n) html += `<button type="button" class="lb-thumb-more" data-go="${n - 1}" title="${esc(T('img_last', '跳到最后一张'))}">${n - end} »</button>`;
+      strip.innerHTML = html;
+    }
+
+    const show = i => {
+      cur = ((i % n) + n) % n;
+      setSrc(imgs[cur]);
+      renderStrip();
+      if (opts && typeof opts.onChange === 'function') opts.onChange(cur, n);
+    };
+
+    strip.addEventListener('click', e => {
+      const more = e.target.closest('.lb-thumb-more');
+      if (more){ e.preventDefault(); e.stopPropagation(); show(+more.dataset.go); return; }
+      const b = e.target.closest('.lb-thumb');
+      if (b){ e.preventDefault(); e.stopPropagation(); show(+b.dataset.idx); }
     });
+
+    renderStrip();
     container.appendChild(strip);
-    return strip;
+
+    if (opts && opts.nav){
+      const mk = (cls, label, delta, glyph) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lb-nav img-nav ' + cls;
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+        btn.textContent = glyph;
+        btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); show(cur + delta); });
+        container.appendChild(btn);
+      };
+      mk('lb-prev', T('img_prev', '上一张'), -1, '‹');
+      mk('lb-next', T('img_next', '下一张'), 1, '›');
+      container.classList.add('has-img-nav');
+    }
+
+    return {
+      count: n,
+      el: strip,
+      get index(){ return cur; },
+      show,
+      next(){ show(cur + 1); },
+      prev(){ show(cur - 1); },
+    };
   }
 
   function openLightbox(id){
@@ -346,8 +401,12 @@ const App = (() => {
     } else {
       lbImg.innerHTML = fallback;
     }
-    // 多图：图片区左下角缩略图条，点哪张换哪张（不影响左右箭头翻提示词）
-    attachThumbs(lbImg, s);
+    // 多图：左下角缩略条（虚拟窗口）；API 存起来给灯箱箭头/键盘/滚轮共用
+    window.__lbThumbs = attachThumbs(lbImg, s, {
+      onChange: (idx, total) => {
+        if (typeof window.__lbOnImgChange === 'function') window.__lbOnImgChange(idx, total);
+      },
+    });
     const tokPrompt = esc(s.prompt || T('loading_dots', '（加载中…）')).replace(/(\{argument[^}]*\})/g, '<span class="tok">$1</span>');
     $('#lbBody').innerHTML = `
       <div class="lb-crumb"><a href="gallery.html">${esc(T('de_crumb_gallery', '画廊'))}</a> › <a href="gallery.html?cat=${encodeURIComponent(s.category)}" style="--cc:${main}">${esc(catLabel(s.category))}</a></div>

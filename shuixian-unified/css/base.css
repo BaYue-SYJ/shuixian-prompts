@@ -204,7 +204,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   position:relative}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .card .thumb{position:relative;display:block;overflow:hidden}
-.card .thumb .ph{width:100%;display:block;position:relative;aspect-ratio:3/4}
+.card .thumb .ph{width:100%;display:block;position:relative;aspect-ratio:var(--ar, 3/4)}
 .card .thumb .ph::after{content:"";position:absolute;inset:0;
   background:radial-gradient(120% 80% at 70% 0%,rgba(255,255,255,.35),transparent 55%)}
 .card .thumb .wm{position:absolute;left:14px;bottom:10px;font-family:var(--serif);font-weight:900;
@@ -294,7 +294,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .lb-img .wm{position:absolute;font-family:var(--serif);font-weight:900;font-size:120px;color:rgba(255,255,255,.35);mix-blend-mode:overlay}
 /* 多图缩略图条：贴在图片区左下角，点一张换一张 */
 .lb-thumbs{position:absolute;left:14px;bottom:14px;z-index:7;display:flex;gap:6px;
-  max-width:min(calc(50% - 70px),460px);
+  max-width:min(calc(100% - 28px),520px);
   overflow-x:auto;padding:5px;border-radius:12px;background:rgba(15,20,22,.55);backdrop-filter:blur(8px)}
 .lb-thumbs::-webkit-scrollbar{height:0}
 .lb-thumb{flex:none;width:40px;height:40px;border-radius:8px;overflow:hidden;padding:0;border:2px solid transparent;
@@ -334,6 +334,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);pointer-events:none;
   background:rgba(10,16,20,.66);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;
   padding:5px 13px;border-radius:999px;box-shadow:var(--shadow-sm)}
+/* 有多图缩略条时，把 ID 计数抬到条上方，避免被压住 */
+.lb-panel:has(.lb-thumbs) .lb-count{bottom:74px}
 .lb-crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
 .lb-crumb a:hover{color:var(--garden)}
 .lb-title{font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.3;margin:0}
@@ -450,3 +452,42 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   border:1px solid var(--line);font-weight:700;box-shadow:var(--shadow-sm)}
 .show-more:hover{border-color:var(--garden);color:var(--garden)}
 
+/* 组件宿主：注入前先用同等高度占位，避免 header/footer 到达时页面整体跳动（CLS） */
+#headerHost{position:sticky;top:0;z-index:50;min-height:var(--nav-h)}
+/* 导航本体改 static：sticky 已交给宿主，避免嵌套 sticky 只有自身高度可粘（会变成跟着滚走） */
+#headerHost > .sx-nav{position:static;top:auto}
+#footerHost:empty{min-height:283px}
+@media(max-width:860px){#footerHost:empty{min-height:630px}}
+
+/* 主内容由 JS 渲染：先占满一屏，避免首帧空 <main> 把页脚顶在视口内、渲染后再被推下去（CLS） */
+main{min-height:calc(100vh - var(--nav-h))}
+/* 卡片网格也是 JS 渲染：空的时候先撑住高度，避免渲染瞬间把下方内容推走 */
+#grid:empty, #featuredGrid:empty{min-height:55vh}
+
+/* 详情页多图：左右循环切换按钮（复用 .lb-nav 视觉，白底半透明压在图上） */
+.detail-img .img-nav{width:46px;height:46px;font-size:30px;line-height:1;z-index:4;
+  background:rgba(255,255,255,.88);border:1px solid var(--line);color:var(--ink);
+  box-shadow:0 4px 14px rgba(0,0,0,.10);backdrop-filter:blur(6px)}
+.detail-img .img-nav:hover{background:#fff;color:var(--garden)}
+.detail-img .img-nav.lb-prev{left:26px}
+.detail-img .img-nav.lb-next{right:26px}
+@media(max-width:780px){
+  .detail-img .img-nav{width:38px;height:38px;font-size:24px;top:50%}
+  .detail-img .img-nav.lb-prev{left:18px}
+  .detail-img .img-nav.lb-next{right:18px}
+}
+
+/* 缩略条虚拟化：两端「还有 N 张」的跳转药丸 */
+.lb-thumb-more{flex:none;height:40px;min-width:44px;padding:0 10px;border-radius:8px;cursor:pointer;
+  border:1px dashed rgba(255,255,255,.55);background:rgba(20,20,20,.42);color:#fff;font-size:12px;
+  font-family:var(--sans);line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.lb-thumb-more:hover{background:rgba(20,20,20,.62);border-color:#fff}
+@media(max-width:780px){.lb-thumb-more{height:34px;font-size:11px;padding:0 8px}}
+
+/* 多图时：箭头切图，翻提示词用这组按钮 */
+.lb-pager{display:flex;gap:10px;margin:12px 0 2px;flex-wrap:wrap}
+.lb-page-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:var(--sans);
+  transition:border-color .18s var(--ease),color .18s var(--ease),background .18s var(--ease)}
+.lb-page-btn:hover{border-color:var(--garden);color:var(--garden);background:var(--surface-2)}
+.lb-page-btn:active{transform:translateY(1px)}

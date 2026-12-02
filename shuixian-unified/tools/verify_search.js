@@ -55,7 +55,7 @@ async function typeQ(pg, q) {
     `编号 1..${seqInfo.n} 连续且唯一`);
 
   const links = await pg.evaluate(() => [...document.querySelectorAll('#grid .card a.thumb')].slice(0, 6).map(a => a.getAttribute('href')));
-  ok(links.every(h => /^detail\.html\?id=\d{1,4}$/.test(h)), '卡片链接使用对外编号（≤4 位）', links[0]);
+  ok(links.every(h => /^detail\.html\?id=\d{1,4}(&seed=\d{6,10})?$/.test(h)), '卡片链接使用对外编号（≤4 位）', links[0]);
 
   /* ---------- 灯箱：标签与底部计数一致 ---------- */
   await pg.evaluate(() => document.querySelector('#grid .card').click());

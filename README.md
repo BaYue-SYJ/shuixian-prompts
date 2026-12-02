@@ -4,7 +4,7 @@
 
 # 水仙的AI提示词
 
-**6,601 条中文 AI 绘画提示词，检索 / 分类 / 一键复制，全部开源**
+**6,343 条中文 AI 绘画提示词，检索 / 分类 / 一键复制，全部开源**
 
 15 大类 · 79 细类 · 每条配效果图 · 无需登录
 
@@ -16,7 +16,7 @@
 
 </div>
 
-<img src="docs/screenshots/features/01-home.png?v=20261112b" alt="首页" width="100%">
+<img src="docs/screenshots/features/01-home.png?v=20261202" alt="首页" width="100%">
 
 ## 这是什么
 
@@ -39,7 +39,7 @@
 
 **用**
 
-- 一键复制提示词；模板里的 `{参数}` 原样保留，复制后自己替换（经典版另提供变量填空表单，填完直接拿成品）
+- 一键复制提示词；模板里的 `{参数}` 原样保留，复制后自己替换
 - 图片下载（文件名自动用标题 + ID）、`#id=` 深链直达、灯箱 ‹ › 上下文翻页
 - 备注与「用过」标记：边打边存，只存在本机浏览器
 
@@ -50,8 +50,7 @@
 
 **其他**
 
-- 两套皮肤：现代版（页面级拆分）与经典版（15 大类卡片墙），右上角一键切换
-- 中英双语：点 `EN / 中` 整站换语言，含 94 个分类名（15 大类 + 79 小类）；选择会被记住
+- 中英双语：点 `EN / 中` 整站换语言，含 90 个分类名的中英对照（15 大类 + 79 小类）；选择会被记住
 - PWA：可安装到桌面，离线能浏览外壳与轻量数据；快捷键按 `?` 查看
 - 油猴脚本：在 ChatGPT / Claude / Gemini / Midjourney / 即梦 页面召唤侧边栏搜索并复制
 
@@ -65,33 +64,25 @@ cd shuixian-prompts
 python -m http.server 8094 --directory shuixian-unified
 ```
 
-打开 <http://localhost:8094/> 即可，点右上角在「现代版 / 经典版」之间切换。
+打开 <http://localhost:8094/> 即可。
 
 **部署**：`shuixian-unified/` 是自包含的静态目录，整个拖进 Cloudflare Pages 或任意静态空间就能上线。
-`_headers` 里已约定缓存策略，改完 CSS / JS 记得同步升 `?v=` 与 `ASSET_VERSION`（共 4 处），然后 Purge Cache。
-
-## 🎨 两套皮肤
-
-同一份数据，两种逛法。切换时会尽量停在同一类页面（首页↔首页、画廊↔画廊、收藏↔收藏）。
-
-| 现代版 — 页面级拆分 | 经典版 — 15 大类卡片墙 |
-| --- | --- |
-| <img src="docs/screenshots/features/01-home.png?v=20261112b" alt="现代版首页"> | <img src="docs/screenshots/unified/home-classic.png?v=20261112b" alt="经典版首页"> |
+`_headers` 里已约定缓存策略，改完 CSS / JS 跑一次 `python tools/bump_version.py` 升 `?v=` 与 `ASSET_VERSION`，然后 Purge Cache。
 
 <details>
 <summary>更多截图（提示词详情 / 命令面板 / 标签分面 / 收藏合集 / 英文版 / 手机端）</summary>
 
 | 提示词详情 · 复制与收藏 | 命令面板 ⌘K |
 | --- | --- |
-| <img src="docs/screenshots/features/07-detail.png?v=20261112b" alt="提示词详情"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261112b" alt="命令面板"> |
+| <img src="docs/screenshots/features/07-detail.png?v=20261202" alt="提示词详情"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261202" alt="命令面板"> |
 
 | 标签分面 | 收藏合集管理 |
 | --- | --- |
-| <img src="docs/screenshots/features/03-facets.png?v=20261112b" alt="标签分面"> | <img src="docs/screenshots/features/08-collections.png?v=20261112b" alt="收藏合集"> |
+| <img src="docs/screenshots/features/03-facets.png?v=20261202" alt="标签分面"> | <img src="docs/screenshots/features/08-collections.png?v=20261202" alt="收藏合集"> |
 
 | 英文版 | 手机端 |
 | --- | --- |
-| <img src="docs/screenshots/features/10-english-home.png?v=20261112b" alt="英文版"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261112b" alt="手机端"> |
+| <img src="docs/screenshots/features/10-english-home.png?v=20261202" alt="英文版"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261202" alt="手机端"> |
 
 </details>
 
@@ -101,16 +92,16 @@ python -m http.server 8094 --directory shuixian-unified
 shuixian-unified/          站点（自包含，可直接部署）
 ├── index.html  gallery.html  categories.html  detail.html  search.html
 ├── favorites.html  about.html  sponsor.html  submit.html  404.html
-├── classic/               经典版皮肤（与主站共用同一份 data/）
-├── components/  css/      两套皮肤的组件与样式
+├── components/  css/      组件与样式
 ├── js/
 │   ├── base.js            数据加载、卡片、灯箱、收藏
 │   ├── features.js        变量填空 / 分面 / 搜索 / 命令面板 / 合集 / i18n 装配
-│   └── i18n.js            124 组文案 + 94 个分类名
-├── data/                  数据集（两套皮肤共用）
+│   └── i18n.js            233 组中英文案 + 90 个分类名
+├── data/                  数据集
 ├── tools/                 维护脚本（拼音表 / 版本号 / i18n 注入 / 回归测试）
 ├── userscript/            油猴侧边栏脚本
 ├── sw.js  manifest.webmanifest   PWA
+├── robots.txt  images/og-cover.png    SEO 与社交分享封面
 └── _headers               Cloudflare Pages 缓存策略
 docs/                      功能说明 + 界面截图
 ```
@@ -129,7 +120,7 @@ docs/                      功能说明 + 界面截图
 | `data/meta.json` `data/categories.json` | 分类结构（大类 → 小类树 / 扁平映射） |
 | `data/pinyin.json` | 汉字 → 拼音首字母表，供拼音搜索用 |
 
-字段：现代版 `id` `title` `prompt` `image` `category` `likes`；经典版另带 `themes` `styles` `person`。
+字段：`id` `title` `prompt` `image` `thumb` `images` `category` `likes` `w` `h`。
 
 图片不随仓库分发：原图在 Cloudflare R2，站点通过 `https://r2.qqsrc.com` 加载，
 图床地址是 `js/base.js` 里的 `IMG_BASE` 常量。

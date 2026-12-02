@@ -4,7 +4,7 @@
 
 # 水仙的AI提示词 · Shuixian's AI Prompts
 
-**6,601 curated Chinese AI-art prompts — search, browse, copy in one click. Fully open source.**
+**6,343 curated Chinese AI-art prompts — search, browse, copy in one click. Fully open source.**
 
 15 categories · 79 subcategories · a preview image for every prompt · no login required
 
@@ -16,7 +16,7 @@
 
 </div>
 
-<img src="docs/screenshots/features/01-home.png?v=20261112b" alt="Home" width="100%">
+<img src="docs/screenshots/features/01-home.png?v=20261202" alt="Home" width="100%">
 
 ## What is this
 
@@ -38,7 +38,7 @@ The prompts cover Midjourney, Stable Diffusion, Flux, ChatGPT and Gemini, plus C
 
 **Use**
 
-- One-click copy; `{parameter}` placeholders are left as-is so you can fill them in (the classic skin also has a fill-in form that yields a ready-to-use prompt)
+- One-click copy; `{parameter}` placeholders are left as-is so you can fill them in
 - Image download (filename auto-built from title + ID), `#id=` deep links, context-aware ‹ › paging in the lightbox
 - Notes and a “used” counter — saved as you type, kept in your browser only
 
@@ -49,8 +49,7 @@ The prompts cover Midjourney, Stable Diffusion, Flux, ChatGPT and Gemini, plus C
 
 **More**
 
-- Two skins: modern (page-per-view) and classic (15-category card wall) — one button in the header switches
-- Full bilingual UI: click `EN / 中` to translate the whole site, including all 94 category names (15 categories + 79 subcategories); the choice is remembered
+- Full bilingual UI: click `EN / 中` to translate the whole site, including all 90 category names (15 categories + 79 subcategories); the choice is remembered
 - PWA: installable to desktop, browse the shell and lightweight data offline; press `?` for shortcuts
 - Userscript: summon a sidebar to search and copy from ChatGPT / Claude / Gemini / Midjourney / 即梦 pages
 
@@ -64,33 +63,25 @@ cd shuixian-prompts
 python -m http.server 8094 --directory shuixian-unified
 ```
 
-Open <http://localhost:8094/> and use the button in the header to switch between the modern and classic skins.
+Open <http://localhost:8094/>.
 
 **Deploy**: `shuixian-unified/` is a self-contained static folder — drag it into Cloudflare Pages or any static host.
-Caching rules live in `_headers`; after changing CSS / JS bump the `?v=` and `ASSET_VERSION` (4 places in total), then purge the cache.
-
-## 🎨 Two skins
-
-Same dataset, two ways to browse. The switch tries to stay on the same kind of page (home↔home, gallery↔gallery, favourites↔favourites).
-
-| Modern — one page per view | Classic — 15-category card wall |
-| --- | --- |
-| <img src="docs/screenshots/features/01-home.png?v=20261112b" alt="Modern home"> | <img src="docs/screenshots/unified/home-classic.png?v=20261112b" alt="Classic home"> |
+Caching rules live in `_headers`; after changing CSS / JS run `python tools/bump_version.py` to bump `?v=` and `ASSET_VERSION`, then purge the cache.
 
 <details>
 <summary>More screenshots (prompt detail / command palette / facets / collections / English UI / mobile)</summary>
 
 | Prompt detail · copy & save | Command palette ⌘K |
 | --- | --- |
-| <img src="docs/screenshots/features/07-detail.png?v=20261112b" alt="Prompt detail"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261112b" alt="Command palette"> |
+| <img src="docs/screenshots/features/07-detail.png?v=20261202" alt="Prompt detail"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261202" alt="Command palette"> |
 
 | Facet tags | Collections manager |
 | --- | --- |
-| <img src="docs/screenshots/features/03-facets.png?v=20261112b" alt="Facet tags"> | <img src="docs/screenshots/features/08-collections.png?v=20261112b" alt="Collections"> |
+| <img src="docs/screenshots/features/03-facets.png?v=20261202" alt="Facet tags"> | <img src="docs/screenshots/features/08-collections.png?v=20261202" alt="Collections"> |
 
 | English UI | Mobile |
 | --- | --- |
-| <img src="docs/screenshots/features/10-english-home.png?v=20261112b" alt="English UI"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261112b" alt="Mobile"> |
+| <img src="docs/screenshots/features/10-english-home.png?v=20261202" alt="English UI"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261202" alt="Mobile"> |
 
 </details>
 
@@ -100,16 +91,16 @@ Same dataset, two ways to browse. The switch tries to stay on the same kind of p
 shuixian-unified/          The site (self-contained, deployable as-is)
 ├── index.html  gallery.html  categories.html  detail.html  search.html
 ├── favorites.html  about.html  sponsor.html  submit.html  404.html
-├── classic/               Classic skin (shares the same data/ with the main site)
-├── components/  css/      Components and styles for both skins
+├── components/  css/      Components and styles
 ├── js/
 │   ├── base.js            Data loading, cards, lightbox, favourites
 │   ├── features.js        Variable filling / facets / search / palette / collections / i18n
-│   └── i18n.js            124 UI strings + 94 category names
-├── data/                  Dataset (shared by both skins)
+│   └── i18n.js            233 UI strings + 90 category names
+├── data/                  Dataset
 ├── tools/                 Maintenance scripts (pinyin table, version bump, i18n injection, tests)
 ├── userscript/            Tampermonkey sidebar script
 ├── sw.js  manifest.webmanifest   PWA
+├── robots.txt  images/og-cover.png   SEO & social share cover
 └── _headers               Cloudflare Pages caching rules
 docs/                      Feature notes + screenshots
 ```
@@ -128,7 +119,7 @@ Loaded in layers: a lightweight list renders the first screen, the full data is 
 | `data/meta.json` `data/categories.json` | Category structure (major → subcategory tree / flat map) |
 | `data/pinyin.json` | Hanzi → pinyin-initial table used by pinyin search |
 
-Fields: modern skin `id` `title` `prompt` `image` `category` `likes`; classic skin adds `themes` `styles` `person`.
+Fields: `id` `title` `prompt` `image` `thumb` `images` `category` `likes` `w` `h`.
 
 Images are not distributed with the repository: originals live in Cloudflare R2 and the site loads them from
 `https://r2.qqsrc.com`. The base URL is the `IMG_BASE` constant in `js/base.js`.

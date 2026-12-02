@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# 数据备份目录不索引
+Disallow: /data/_bak_*
+
+# 搜索/筛选类参数页不必收录
+Disallow: /*?*q=
+Disallow: /*?*seed=

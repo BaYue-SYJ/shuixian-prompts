@@ -176,7 +176,7 @@
   function loadPinyin() {
     if (PINYIN) return Promise.resolve(PINYIN);
     if (pinyinPromise) return pinyinPromise;
-    pinyinPromise = fetch('data/pinyin.json').then(r => r.json())
+    pinyinPromise = fetch('data/pinyin.json' + (typeof App !== 'undefined' && App.ASSET_VERSION ? '?v=' + App.ASSET_VERSION : '')).then(r => r.json())
       .then(j => { PINYIN = (j && j.chars) || {}; return PINYIN; })
       .catch(() => { PINYIN = {}; return PINYIN; });
     return pinyinPromise;
@@ -501,6 +501,25 @@
     const nid = ids[(i + dir + ids.length) % ids.length];
     App.openLightbox(nid);
   }
+  /* 图片维度：当前条目的多图顺序（由 base.js 的 attachThumbs 提供，唯一真相）
+     多图时左右箭头切图（首尾循环），单图时退回翻提示词 */
+  const lbThumbs = () => window.__lbThumbs || null;
+  const lbHasMulti = () => { const tm = lbThumbs(); return !!(tm && tm.count > 1); };
+  function lbNav(dir) {
+    const tm = lbThumbs();
+    if (tm && tm.count > 1) tm.show(tm.index + dir);
+    else lbStep(dir);
+  }
+  function updateLbHint() {
+    const h = $('.lb-hint'); if (!h) return;
+    const tm = lbThumbs();
+    if (tm && tm.count > 1) {
+      h.innerHTML = `<span style="opacity:.7">${esc(t('lb_nav_img', '‹ › 切换图片'))} · <b style="opacity:.9">${tm.index + 1} / ${tm.count}</b> · ${esc(t('lb_nav_prompt_kb', '↑ ↓ 翻提示词'))}</span>`;
+    } else {
+      h.innerHTML = `<span style="opacity:.7">${esc(t('lb_navigate'))}</span>`;
+    }
+  }
+  window.__lbOnImgChange = updateLbHint;
   function decorateLightbox() {
     const body = $('#lbBody'); if (!body) return;
     const id = LB.id != null ? LB.id : body.querySelector('[data-id]') && +body.querySelector('[data-id]').dataset.id;
@@ -517,11 +536,26 @@
         chip.appendChild(b);
       });
     }
-    // 翻页提示（备注 / 使用次数已按需求移除）
+    // 翻页提示：多图时说"切图 + 翻提示词"，单图时说"翻提示词"
     const info = document.createElement('div');
-    info.className = 'lb-meta';
-    info.innerHTML = `<span style="opacity:.7">${esc(t('lb_navigate'))}</span>`;
+    info.className = 'lb-meta lb-hint';
     body.insertBefore(info, body.querySelector('.lb-actions'));
+    updateLbHint();
+
+    // 多图时箭头被图片占用，另给一组「上一条 / 下一条」提示词按钮
+    if (lbHasMulti()) {
+      const pager = document.createElement('div');
+      pager.className = 'lb-pager';
+      pager.innerHTML =
+        `<button type="button" class="lb-page-btn" data-dir="-1">‹ ${esc(t('lb_prev_prompt', '上一条提示词'))}</button>` +
+        `<button type="button" class="lb-page-btn" data-dir="1">${esc(t('lb_next_prompt', '下一条提示词'))} ›</button>`;
+      pager.addEventListener('click', e => {
+        const b = e.target.closest('.lb-page-btn');
+        if (b) { e.stopPropagation(); lbStep(+b.dataset.dir); }
+      });
+      body.insertBefore(pager, body.querySelector('.lb-actions'));
+    }
+
     // 动作栏增强：已按需求移除（填充变量/下载/复制链接/复制 JSON/复制 Markdown/我的备注）
     // 翻页按钮：左右大箭头压在图片两侧，并带位置计数
     const panel = $('.lb-panel');
@@ -531,8 +565,8 @@
         nav = document.createElement('div'); nav.className = 'lb-img-nav';
         const pb = document.createElement('button'); pb.className = 'lb-nav lb-prev'; pb.setAttribute('aria-label', t('lb_prev') || '上一张'); pb.title = t('lb_prev') || '上一张'; pb.innerHTML = '‹';
         const nb = document.createElement('button'); nb.className = 'lb-nav lb-next'; nb.setAttribute('aria-label', t('lb_next') || '下一张'); nb.title = t('lb_next') || '下一张'; nb.innerHTML = '›';
-        pb.addEventListener('click', e => { e.stopPropagation(); lbStep(-1); });
-        nb.addEventListener('click', e => { e.stopPropagation(); lbStep(1); });
+        pb.addEventListener('click', e => { e.stopPropagation(); lbNav(-1); });
+        nb.addEventListener('click', e => { e.stopPropagation(); lbNav(1); });
         nav.appendChild(pb); nav.appendChild(nb);
         const cnt = document.createElement('div'); cnt.className = 'lb-count'; nav.appendChild(cnt);
         window.__lbCount = cnt;
@@ -543,6 +577,32 @@
         // 底部计数改用对外连续编号：ID 1426 / 6011，与上方 ID 标签一致
         const cur = App.findSample(LB.id);
         cntEl.textContent = 'ID ' + (cur ? App.seqOf(cur) : '?') + ' / ' + App.ALL.length;
+      }
+      // 滚轮横向 / 触屏滑动：多图时切图（只绑一次）
+      const imgBox = $('#lbImg');
+      if (imgBox && !imgBox.dataset.wired) {
+        imgBox.dataset.wired = '1';
+        let lock = 0;
+        imgBox.addEventListener('wheel', e => {
+          if (!lbHasMulti()) return;
+          const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+          if (!dx) return;
+          e.preventDefault();
+          const now = Date.now();
+          if (now - lock < 200) return;
+          lock = now;
+          lbNav(dx > 0 ? 1 : -1);
+        }, { passive: false });
+        let tx = 0, ty = 0;
+        imgBox.addEventListener('touchstart', e => {
+          tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+        }, { passive: true });
+        imgBox.addEventListener('touchend', e => {
+          if (!lbHasMulti()) return;
+          const dx = e.changedTouches[0].clientX - tx;
+          const dy = e.changedTouches[0].clientY - ty;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) lbNav(dx < 0 ? 1 : -1);
+        }, { passive: true });
       }
     }
   }
@@ -819,7 +879,8 @@
     const langBtn = $('#langBtn'); if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中';
     // 版本切换按钮已移除（经典版下线），此处不再处理 #skinSwitch
     const th = $('#themeBtn'); if (th) th.title = t('title_theme');
-    const favA = $$('.nav-actions > a.icon-btn')[0];
+    // 按 data-i18n-title 精确取，不能靠"第一个 a.icon-btn"——导航里加了 GitHub 入口后会抢位
+    const favA = $('.nav-actions > a.icon-btn[data-i18n-title="title_fav"]');
     if (favA) favA.title = t('title_fav');
 
     // 6) 数据驱动的总数 / 分类数：让硬编码处跟随 meta.json，避免与真实数据脱节
@@ -964,8 +1025,10 @@
         case 'r': case 'R': randomPrompt(); break;
         case 't': case 'T': { const b = $('#themeBtn'); if (b) b.click(); break; }
         case '?': openHelp(); break;
-        case 'ArrowLeft': if (lbOpen) lbStep(-1); break;
-        case 'ArrowRight': if (lbOpen) lbStep(1); break;
+        case 'ArrowLeft': if (lbOpen) lbNav(-1); break;
+        case 'ArrowRight': if (lbOpen) lbNav(1); break;
+        case 'ArrowUp': if (lbOpen) { e.preventDefault(); lbStep(-1); } break;
+        case 'ArrowDown': if (lbOpen) { e.preventDefault(); lbStep(1); } break;
         case 'c': case 'C': if (lbOpen && LB.id != null) { const s = App.findSample(LB.id); if (s) { App.copyText(s.prompt || ''); bumpUse(s.id); } } break;
         case 'Escape': closeMenus(); break;
       }

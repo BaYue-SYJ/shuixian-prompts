@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://r2.qqsrc.com" crossorigin>
 <link rel="dns-prefetch" href="https://r2.qqsrc.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=44">
-<link rel="stylesheet" href="css/features.css?v=44">
+<link rel="stylesheet" href="css/base.css?v=73">
+<link rel="stylesheet" href="css/features.css?v=73">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=1">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1">
@@ -46,8 +46,21 @@
   .filter-rail.open .rail-body{display:block}
 }
 </style>
+<meta name="description" content="按分类浏览 6,343 条 AI 图像提示词：人像写真、动漫二次元、海报广告、插画艺术、产品电商、游戏、建筑空间、New-SFW 等。">
+<link rel="canonical" href="https://prompt.qqsrc.com/gallery.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="水仙的AI提示词">
+<meta property="og:title" content="画廊 · 水仙的AI提示词">
+<meta property="og:description" content="按分类浏览 6,343 条 AI 图像提示词：人像写真、动漫二次元、海报广告、插画艺术、产品电商、游戏、建筑空间、New-SFW 等。">
+<meta property="og:image" content="https://prompt.qqsrc.com/images/og-cover.png">
+<meta property="og:url" content="https://prompt.qqsrc.com/gallery.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="画廊 · 水仙的AI提示词">
+<meta name="twitter:description" content="按分类浏览 6,343 条 AI 图像提示词：人像写真、动漫二次元、海报广告、插画艺术、产品电商、游戏、建筑空间、New-SFW 等。">
+<meta name="twitter:image" content="https://prompt.qqsrc.com/images/og-cover.png">
 </head>
 <body data-page="gallery">
+<div id="headerHost"></div>
 <main>
   <div class="page-head"><div class="shell">
     <p data-i18n="gal_eyebrow" class="eyebrow">Gallery</p>
@@ -101,16 +114,34 @@
     </div>
   </div>
 </main>
-<script src="js/base.js?v=44"></script>
-<script src="js/i18n.js?v=44"></script>
-<script src="js/features.js?v=44"></script>
+<div id="footerHost"></div>
+<script src="js/base.js?v=73"></script>
+<script src="js/i18n.js?v=73"></script>
+<script src="js/features.js?v=73"></script>
 <script>
 App.init({ page:'gallery', onReady:function(){
   const D = App.D;
   const sub2maj = {};
   D.majors.forEach(m => m.subs.forEach(s => sub2maj[s.name] = m.name));
   const params = new URLSearchParams(location.search);
-  let state = { cat: params.get('cat') || '全部', q: params.get('q') || '', sort:'random', view:'masonry', shown:24 };
+  // seed：随机排序的种子，写进 URL。这样从详情页返回时排列一模一样，不会重新洗牌。
+  // 只保留数字，便于 parseFloat('0.'+seed) 精确还原（同一串数字 → 同一排列）。
+  const cleanSeed = s => String(s || '').replace(/\D/g, '').slice(0, 10);
+  const newSeed = () => Math.random().toFixed(10).slice(2);
+  let state = { cat: params.get('cat') || '全部', q: params.get('q') || '', sort:'random', view:'masonry', shown:24, seed: cleanSeed(params.get('seed')) || newSeed() };
+  let rndSeed = parseFloat('0.' + state.seed);
+  function syncSeedUrl(){
+    try {
+      const u = new URL(location.href);
+      if (u.searchParams.get('seed') !== state.seed) {
+        u.searchParams.set('seed', state.seed);
+        history.replaceState(history.state, '', u);
+      }
+    } catch (e) { /* 忽略 */ }
+    // 让卡片链接带上同一个 seed（base.js 生成卡片时读它）
+    window.__linkSuffix = '&seed=' + state.seed;
+  }
+  syncSeedUrl();
 
   /* ---------- 左侧分类栏 ---------- */
   const MULTI = '多图';                 // 跨类标签：一条提示词带多张图，原分类不变
@@ -182,7 +213,7 @@ App.init({ page:'gallery', onReady:function(){
   }
   window.__fxFacetPool = basePool;
 
-  let rndSeed = Math.random();
+  // 随机种子在上方定义（来自 URL 的 seed 或新生成），排序函数直接用它
   function filtered(){
     let list = basePool();
     if (state.q) list = FX.smartSearch(list, state.q);
@@ -228,7 +259,11 @@ App.init({ page:'gallery', onReady:function(){
   const gs = $('#galSearch');
   gs.value = state.q;
   gs.addEventListener('input', e => { state.q = e.target.value.trim(); refreshAll(); });
-  $('#sortSel').addEventListener('change', e => { state.sort = e.target.value; if (state.sort === 'random') rndSeed = Math.random(); render(); });
+  $('#sortSel').addEventListener('change', e => {
+    state.sort = e.target.value;
+    if (state.sort === 'random') { state.seed = newSeed(); rndSeed = parseFloat('0.' + state.seed); syncSeedUrl(); }   // 重播种子，换一批
+    render();
+  });
   $('#viewToggle').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     state.view = b.dataset.view;
     $('#viewToggle').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
@@ -247,12 +282,19 @@ App.init({ page:'gallery', onReady:function(){
   setTimeout(() => { if (window.__fxRebuildFacets) refreshAll(); }, 0);
   render();
 
-  App.ensureFull();
+  // 提示词正文（prompts.*.json，约 4 MB）不再开屏全量拉：
+  // 首屏只用 list；正文在「搜索正文」或「打开灯箱」时才按需加载。
   window.__onFullLoaded = function(){
     FX.clearTagCache();
     if (window.__fxRebuildFacets) window.__fxRebuildFacets();
     render();
   };
+  const gsEl = $('#galSearch');
+  if (gsEl){
+    const needFull = () => App.ensureFull();
+    gsEl.addEventListener('focus', needFull, { once: true });
+    gsEl.addEventListener('input', needFull, { once: true });
+  }
 }});
 </script>
 </body>

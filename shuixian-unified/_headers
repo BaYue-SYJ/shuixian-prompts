@@ -20,9 +20,10 @@
 /manifest.webmanifest
   Cache-Control: public, max-age=3600
 
-# 数据文件：允许跨域读取（供浏览器扩展 / 油猴脚本 / 第三方工具调用），并放开 CORS
+# 数据文件：带 ?v=ASSET_VERSION 指纹，可长缓存；同时放开 CORS 供扩展/脚本调用
+# ⚠️ 数据更新后必须 bump ASSET_VERSION，否则浏览器会一直用旧缓存
 /data/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
 
 /*.html

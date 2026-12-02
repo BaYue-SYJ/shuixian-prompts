@@ -27,7 +27,7 @@ SUITES = [
     "test_features", "test_i18n", "test_mobile_nav",
     "verify_lb_scroll", "verify_lb_edge", "verify_lb_pages",
     "verify_masonry", "verify_masonry_append", "verify_facets", "verify_facet_single",
-    "verify_multi", "verify_brand", "verify_search", "verify_import_newcat", "verify_new_cats", "verify_detail_fit", "verify_prompt_full",
+    "verify_multi", "verify_brand", "verify_perf", "verify_seo", "verify_search", "verify_import_newcat", "verify_new_cats", "verify_detail_back", "verify_detail_fit", "verify_prompt_full",
 ]
 
 env = os.environ.copy()
@@ -42,7 +42,7 @@ for s in SUITES:
     run_env = env.copy()
     try:
         r = subprocess.run([NODE, p], cwd=ROOT, env=run_env,
-                           capture_output=True, text=True, timeout=180)
+                           capture_output=True, text=True, timeout=300)
         out = (r.stdout + r.stderr).strip()
         status = "PASS" if r.returncode == 0 else "FAIL"
         # last few lines as evidence

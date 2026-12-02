@@ -9,15 +9,28 @@
 <link rel="preconnect" href="https://r2.qqsrc.com" crossorigin>
 <link rel="dns-prefetch" href="https://r2.qqsrc.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=44">
-<link rel="stylesheet" href="css/features.css?v=44">
+<link rel="stylesheet" href="css/base.css?v=73">
+<link rel="stylesheet" href="css/features.css?v=73">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=1">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2C8CAB">
+<meta name="description" content="我的提示词收藏画板：把喜欢的 AI 图像提示词收进合集，随时回看与导出。">
+<link rel="canonical" href="https://prompt.qqsrc.com/favorites.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="水仙的AI提示词">
+<meta property="og:title" content="收藏合集 · 水仙的AI提示词">
+<meta property="og:description" content="我的提示词收藏画板：把喜欢的 AI 图像提示词收进合集，随时回看与导出。">
+<meta property="og:image" content="https://prompt.qqsrc.com/images/og-cover.png">
+<meta property="og:url" content="https://prompt.qqsrc.com/favorites.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="收藏合集 · 水仙的AI提示词">
+<meta name="twitter:description" content="我的提示词收藏画板：把喜欢的 AI 图像提示词收进合集，随时回看与导出。">
+<meta name="twitter:image" content="https://prompt.qqsrc.com/images/og-cover.png">
 </head>
 <body data-page="favorites">
+<div id="headerHost"></div>
 <main>
   <div class="page-head"><div class="shell">
     <p class="eyebrow">Collections</p>
@@ -55,9 +68,10 @@
     <p data-i18n="col_hint" class="fx-note" id="colHint" style="text-align:center;margin-top:22px">提示：拖动卡片可调整合集内顺序；卡片右上角的按钮可移出或移动到其他合集。</p>
   </div>
 </main>
-<script src="js/base.js?v=44"></script>
-<script src="js/i18n.js?v=44"></script>
-<script src="js/features.js?v=44"></script>
+<div id="footerHost"></div>
+<script src="js/base.js?v=73"></script>
+<script src="js/i18n.js?v=73"></script>
+<script src="js/features.js?v=73"></script>
 <script>
 (function(){
   function start(){
@@ -278,7 +292,7 @@
     });
 
     renderTabs(); renderGrid();
-    App.ensureFull();
+    // 收藏卡片只用轻量数据（标题/图）；正文等点开灯箱时再按需加载
     window.__onFullLoaded = function(){ renderGrid(); };
   }
 
