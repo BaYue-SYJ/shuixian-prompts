@@ -27,6 +27,25 @@
 
 **在线站点：<https://prompt.qqsrc.com/>**
 
+## 🖼️ 长什么样
+
+<img src="docs/screenshots/showcase/gallery.png?v=20261203" alt="画廊" width="100%">
+
+左边是分类树，15 大类 / 79 细类都带实时条数；右边卡片墙直接摆效果图，九宫格 / 列表两种视图，还能随机漫游。
+点开任意一张是灯箱，翻到详情就是完整提示词，一键复制。
+
+## 🎨 能出什么图
+
+每条提示词都配一张实际效果图。下面四条取自不同类别 —— 图就是站点里的原图，没做二次处理：
+
+| 信息图海报 · 城市海报 | 节庆电商海报 · 美食产品海报 |
+| --- | --- |
+| <img src="docs/screenshots/showcase/01-city-poster.jpg?v=20261203" alt="信息图海报"> | <img src="docs/screenshots/showcase/02-festival-poster.jpg?v=20261203" alt="节庆电商海报"> |
+
+| 科幻电影海报 · 电影封面 | 室内设计板 · 建筑空间场景 |
+| --- | --- |
+| <img src="docs/screenshots/showcase/03-film-poster.jpg?v=20261203" alt="科幻电影海报"> | <img src="docs/screenshots/showcase/04-interior-moodboard.jpg?v=20261203" alt="室内设计板"> |
+
 ## ✨ 功能
 
 **找**

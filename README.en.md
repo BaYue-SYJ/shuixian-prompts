@@ -26,6 +26,24 @@ The prompts cover Midjourney, Stable Diffusion, Flux, ChatGPT and Gemini, plus C
 
 **Live site: <https://prompt.qqsrc.com/>**
 
+## 🖼️ What it looks like
+
+<img src="docs/screenshots/showcase/gallery.png?v=20261203" alt="Gallery" width="100%">
+
+A category tree on the left — 15 categories and 79 subcategories, each with a live count — and a card wall on the right showing the actual result image. Grid / list views, plus a random-walk mode. Click any card for the lightbox; the detail view holds the full prompt with one-click copy.
+
+## 🎨 What the prompts produce
+
+Every prompt ships with its result image. Four samples from different categories — these are the original files served on the site, not re-encoded:
+
+| Infographic poster · City poster | Festival poster · Food & product |
+| --- | --- |
+| <img src="docs/screenshots/showcase/01-city-poster.jpg?v=20261203" alt="Infographic poster"> | <img src="docs/screenshots/showcase/02-festival-poster.jpg?v=20261203" alt="Festival poster"> |
+
+| Sci-fi film poster · Film cover | Interior mood board · Architecture & space |
+| --- | --- |
+| <img src="docs/screenshots/showcase/03-film-poster.jpg?v=20261203" alt="Sci-fi film poster"> | <img src="docs/screenshots/showcase/04-interior-moodboard.jpg?v=20261203" alt="Interior mood board"> |
+
 ## ✨ Features
 
 **Find**
