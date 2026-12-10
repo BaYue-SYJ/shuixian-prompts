@@ -36,15 +36,14 @@
 
 ## 🎨 能出什么图
 
-每条提示词都配一张实际效果图。下面四条取自不同类别 —— 图就是站点里的原图，没做二次处理：
+每条提示词都配一张实际效果图。下面 11 张，一个大类各挑一张 —— 图都是站点里的原图，没做二次处理
+（「（大凶）」是成人向分类，不在这里展示）：
 
-| 餐饮产品海报 · 美食产品海报 | 3D 展位邀请函 · 3D |
-| --- | --- |
-| <img src="docs/screenshots/showcase/01-food-poster.jpg?v=20261210b" alt="餐饮产品海报"> | <img src="docs/screenshots/showcase/02-3d-invitation.jpg?v=20261210b" alt="3D 展位邀请函"> |
-
-| 复古纸张海报 · 构成主义 | 东方留白插画 · 书画作品 |
-| --- | --- |
-| <img src="docs/screenshots/showcase/03-constructivist-poster.jpg?v=20261210b" alt="复古纸张海报"> | <img src="docs/screenshots/showcase/04-ink-painting.jpg?v=20261210b" alt="东方留白插画"> |
+<table>
+<tr><td align="center" valign="top"><sub><b>动漫二次元 · 角色板</b></sub><br><img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261210c" alt="动漫二次元 角色板" width="96%"></td><td align="center" valign="top"><sub><b>海报广告 · 城市字体</b></sub><br><img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261210c" alt="海报广告 城市字体海报" width="96%"></td><td align="center" valign="top"><sub><b>人物写真 · 时尚大片</b></sub><br><img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261210c" alt="人物写真 时尚" width="96%"></td><td align="center" valign="top"><sub><b>随手拍 · 家居夜景</b></sub><br><img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261210c" alt="随手拍" width="96%"></td></tr>
+<tr><td align="center" valign="top"><sub><b>插画艺术 · 剪纸拼贴</b></sub><br><img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261210c" alt="插画艺术 剪纸" width="96%"></td><td align="center" valign="top"><sub><b>其他 / 未归类 · 表情包</b></sub><br><img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261210c" alt="其他未归类 表情包" width="96%"></td><td align="center" valign="top"><sub><b>产品电商 · 文创产品</b></sub><br><img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261210c" alt="产品电商 冰箱贴" width="96%"></td><td align="center" valign="top"><sub><b>车辆机械 3D · 汽车海报</b></sub><br><img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261210c" alt="车辆机械 3D 汽车海报" width="96%"></td></tr>
+<tr><td align="center" valign="top"><sub><b>游戏 · 机甲水墨</b></sub><br><img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261210c" alt="游戏 机甲水墨" width="96%"></td><td align="center" valign="top"><sub><b>建筑空间场景 · 室内提案</b></sub><br><img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261210c" alt="建筑空间场景 室内提案" width="96%"></td><td align="center" valign="top"><sub><b>晓兰 · 城市人像</b></sub><br><img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261210c" alt="晓兰 城市人像" width="96%"></td></tr>
+</table>
 
 ## ✨ 功能
 

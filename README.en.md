@@ -34,15 +34,14 @@ A category tree on the left — 12 categories and 79 subcategories, each with a 
 
 ## 🎨 What the prompts produce
 
-Every prompt ships with its result image. Four samples from different categories — these are the original files served on the site, not re-encoded:
+Every prompt ships with its result image. One pick per category, 11 in total — the original files served on the site, not re-encoded
+((大凶) is an adult-oriented category and is not shown here):
 
-| F&B product poster · Food & product | 3D booth invitation · 3D |
-| --- | --- |
-| <img src="docs/screenshots/showcase/01-food-poster.jpg?v=20261210b" alt="F&B product poster"> | <img src="docs/screenshots/showcase/02-3d-invitation.jpg?v=20261210b" alt="3D booth invitation"> |
-
-| Vintage paper poster · Constructivism | Oriental ink illustration · Ink & calligraphy |
-| --- | --- |
-| <img src="docs/screenshots/showcase/03-constructivist-poster.jpg?v=20261210b" alt="Vintage paper poster"> | <img src="docs/screenshots/showcase/04-ink-painting.jpg?v=20261210b" alt="Oriental ink illustration"> |
+<table>
+<tr><td align="center" valign="top"><sub><b>Anime & 2D · character sheet</b></sub><br><img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261210c" alt="Anime character sheet" width="96%"></td><td align="center" valign="top"><sub><b>Posters & ads · city type</b></sub><br><img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261210c" alt="City typographic poster" width="96%"></td><td align="center" valign="top"><sub><b>Portrait · fashion</b></sub><br><img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261210c" alt="Fashion portrait" width="96%"></td><td align="center" valign="top"><sub><b>Snapshots · home</b></sub><br><img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261210c" alt="Everyday snapshot" width="96%"></td></tr>
+<tr><td align="center" valign="top"><sub><b>Illustration · paper-cut</b></sub><br><img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261210c" alt="Paper-cut illustration" width="96%"></td><td align="center" valign="top"><sub><b>Other / unclassified · stickers</b></sub><br><img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261210c" alt="Sticker sheet" width="96%"></td><td align="center" valign="top"><sub><b>Product & e-commerce · merch</b></sub><br><img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261210c" alt="Enamel fridge magnet" width="96%"></td><td align="center" valign="top"><sub><b>Vehicles & 3D · car poster</b></sub><br><img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261210c" alt="Car poster" width="96%"></td></tr>
+<tr><td align="center" valign="top"><sub><b>Games · mecha ink</b></sub><br><img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261210c" alt="Mecha ink-wash" width="96%"></td><td align="center" valign="top"><sub><b>Architecture & space · interior</b></sub><br><img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261210c" alt="Interior proposal" width="96%"></td><td align="center" valign="top"><sub><b>Xiaolan · city portrait</b></sub><br><img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261210c" alt="City portrait" width="96%"></td></tr>
+</table>
 
 ## ✨ Features
 
