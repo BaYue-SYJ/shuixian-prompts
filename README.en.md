@@ -36,13 +36,13 @@ A category tree on the left — 12 categories and 79 subcategories, each with a 
 
 Every prompt ships with its result image. Four samples from different categories — these are the original files served on the site, not re-encoded:
 
-| Infographic poster · City poster | Festival poster · Food & product |
+| F&B product poster · Food & product | 3D booth invitation · 3D |
 | --- | --- |
-| <img src="docs/screenshots/showcase/01-city-poster.jpg?v=20261210" alt="Infographic poster"> | <img src="docs/screenshots/showcase/02-festival-poster.jpg?v=20261210" alt="Festival poster"> |
+| <img src="docs/screenshots/showcase/01-food-poster.jpg?v=20261210b" alt="F&B product poster"> | <img src="docs/screenshots/showcase/02-3d-invitation.jpg?v=20261210b" alt="3D booth invitation"> |
 
-| Sci-fi film poster · Film cover | Interior mood board · Architecture & space |
+| Vintage paper poster · Constructivism | Oriental ink illustration · Ink & calligraphy |
 | --- | --- |
-| <img src="docs/screenshots/showcase/03-film-poster.jpg?v=20261210" alt="Sci-fi film poster"> | <img src="docs/screenshots/showcase/04-interior-moodboard.jpg?v=20261210" alt="Interior mood board"> |
+| <img src="docs/screenshots/showcase/03-constructivist-poster.jpg?v=20261210b" alt="Vintage paper poster"> | <img src="docs/screenshots/showcase/04-ink-painting.jpg?v=20261210b" alt="Oriental ink illustration"> |
 
 ## ✨ Features
 

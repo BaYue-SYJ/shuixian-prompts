@@ -38,13 +38,13 @@
 
 每条提示词都配一张实际效果图。下面四条取自不同类别 —— 图就是站点里的原图，没做二次处理：
 
-| 信息图海报 · 城市海报 | 节庆电商海报 · 美食产品海报 |
+| 餐饮产品海报 · 美食产品海报 | 3D 展位邀请函 · 3D |
 | --- | --- |
-| <img src="docs/screenshots/showcase/01-city-poster.jpg?v=20261210" alt="信息图海报"> | <img src="docs/screenshots/showcase/02-festival-poster.jpg?v=20261210" alt="节庆电商海报"> |
+| <img src="docs/screenshots/showcase/01-food-poster.jpg?v=20261210b" alt="餐饮产品海报"> | <img src="docs/screenshots/showcase/02-3d-invitation.jpg?v=20261210b" alt="3D 展位邀请函"> |
 
-| 科幻电影海报 · 电影封面 | 室内设计板 · 建筑空间场景 |
+| 复古纸张海报 · 构成主义 | 东方留白插画 · 书画作品 |
 | --- | --- |
-| <img src="docs/screenshots/showcase/03-film-poster.jpg?v=20261210" alt="科幻电影海报"> | <img src="docs/screenshots/showcase/04-interior-moodboard.jpg?v=20261210" alt="室内设计板"> |
+| <img src="docs/screenshots/showcase/03-constructivist-poster.jpg?v=20261210b" alt="复古纸张海报"> | <img src="docs/screenshots/showcase/04-ink-painting.jpg?v=20261210b" alt="东方留白插画"> |
 
 ## ✨ 功能
 
