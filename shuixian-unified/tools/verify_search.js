@@ -139,13 +139,15 @@ async function typeQ(pg, q) {
   }));
   ok(opened.shown && opened.expanded === 'true', '点标题展开分类列表');
 
-  await pg.evaluate(() => { const b2 = document.querySelector('#filterGroup .maj.leaf > button'); if (b2) b2.click(); });
+  // 左栏第一项是「多图」跨类入口（.maj.multi），点它筛选并收起
+  await pg.evaluate(() => { const b2 = document.querySelector('#filterGroup .maj.multi > button') || document.querySelector('#filterGroup .maj > button'); if (b2) b2.click(); });
   await new Promise(r => setTimeout(r, 1200));
   const collapsed = await pg.evaluate(() => ({
     hidden: getComputedStyle(document.querySelector('#railBody')).display === 'none',
     count: (document.querySelector('#resultCount') || {}).textContent || '',
   }));
   ok(collapsed.hidden, '选完分类后自动收起（' + collapsed.count + '）');
+  ok(!/5,?736/.test(collapsed.count), '筛选生效，不是全部条目（' + collapsed.count + '）');
   ok(errsM.length === 0, '手机端无 JS 报错', errsM.join(' | '));
   await pg.close();
 

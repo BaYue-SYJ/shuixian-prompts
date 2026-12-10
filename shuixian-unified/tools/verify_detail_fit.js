@@ -1,7 +1,7 @@
 /* 详情页版式：正文列高度不得超过图片列，超出在正文列内滚动（窄屏除外） */
 const p = require('puppeteer-core');
 const BASE = 'http://127.0.0.1:8140/';
-const LONG_ID = 36209;   // 12k 字长提示词，最容易把右列撑高
+let LONG_ID = null;       // 运行时取正文最长的那条（数据更新后 id 会变，别再写死）
 
 let pass = 0, fail = 0;
 const ok = (c, m, x) => { if (c) { pass++; console.log('  OK   ' + m); } else { fail++; console.log('  FAIL ' + m + (x ? '  → ' + x : '')); } };
@@ -11,6 +11,25 @@ const ok = (c, m, x) => { if (c) { pass++; console.log('  OK   ' + m); } else { 
     executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
     headless: 'new', args: ['--no-sandbox', '--hide-scrollbars'],
   });
+
+  // 取正文最长的一条：最容易把右列撑高
+  {
+    const pg0 = await b.newPage();
+    await pg0.goto(BASE + 'gallery.html', { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await pg0.waitForSelector('#grid .card', { timeout: 60000 });
+    LONG_ID = await pg0.evaluate(async () => {
+      await App.ensureFull();
+      let best = 0, id = null;
+      for (const s of App.ALL) {
+        const f = App.resolveId(s.id);
+        const n = (f && f.prompt) ? f.prompt.length : 0;
+        if (n > best) { best = n; id = s.id; }
+      }
+      return id;
+    });
+    await pg0.close();
+    console.log('  最长正文 id =', LONG_ID);
+  }
 
   for (const vp of [{ w: 1440, h: 900, name: '1440x900' }, { w: 1024, h: 800, name: '1024x800' }]) {
     const pg = await b.newPage();

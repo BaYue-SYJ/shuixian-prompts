@@ -4,9 +4,9 @@
 
 # 水仙的AI提示词 · Shuixian's AI Prompts
 
-**6,343 curated Chinese AI-art prompts — search, browse, copy in one click. Fully open source.**
+**5,736 curated Chinese AI-art prompts — search, browse, copy in one click. Fully open source.**
 
-15 categories · 79 subcategories · a preview image for every prompt · no login required
+12 categories · 79 subcategories · a preview image for every prompt · no login required
 
 [🖥 Live site](https://prompt.qqsrc.com/) ·
 [✨ Features](#-features) ·
@@ -16,7 +16,7 @@
 
 </div>
 
-<img src="docs/screenshots/features/01-home.png?v=20261202" alt="Home" width="100%">
+<img src="docs/screenshots/features/01-home.png?v=20261210" alt="Home" width="100%">
 
 ## What is this
 
@@ -28,9 +28,9 @@ The prompts cover Midjourney, Stable Diffusion, Flux, ChatGPT and Gemini, plus C
 
 ## 🖼️ What it looks like
 
-<img src="docs/screenshots/showcase/gallery.png?v=20261203" alt="Gallery" width="100%">
+<img src="docs/screenshots/showcase/gallery.png?v=20261210" alt="Gallery" width="100%">
 
-A category tree on the left — 15 categories and 79 subcategories, each with a live count — and a card wall on the right showing the actual result image. Grid / list views, plus a random-walk mode. Click any card for the lightbox; the detail view holds the full prompt with one-click copy.
+A category tree on the left — 12 categories and 79 subcategories, each with a live count — and a card wall on the right showing the actual result image. Grid / list views, plus a random-walk mode. Click any card for the lightbox; the detail view holds the full prompt with one-click copy.
 
 ## 🎨 What the prompts produce
 
@@ -38,11 +38,11 @@ Every prompt ships with its result image. Four samples from different categories
 
 | Infographic poster · City poster | Festival poster · Food & product |
 | --- | --- |
-| <img src="docs/screenshots/showcase/01-city-poster.jpg?v=20261203" alt="Infographic poster"> | <img src="docs/screenshots/showcase/02-festival-poster.jpg?v=20261203" alt="Festival poster"> |
+| <img src="docs/screenshots/showcase/01-city-poster.jpg?v=20261210" alt="Infographic poster"> | <img src="docs/screenshots/showcase/02-festival-poster.jpg?v=20261210" alt="Festival poster"> |
 
 | Sci-fi film poster · Film cover | Interior mood board · Architecture & space |
 | --- | --- |
-| <img src="docs/screenshots/showcase/03-film-poster.jpg?v=20261203" alt="Sci-fi film poster"> | <img src="docs/screenshots/showcase/04-interior-moodboard.jpg?v=20261203" alt="Interior mood board"> |
+| <img src="docs/screenshots/showcase/03-film-poster.jpg?v=20261210" alt="Sci-fi film poster"> | <img src="docs/screenshots/showcase/04-interior-moodboard.jpg?v=20261210" alt="Interior mood board"> |
 
 ## ✨ Features
 
@@ -67,7 +67,7 @@ Every prompt ships with its result image. Four samples from different categories
 
 **More**
 
-- Full bilingual UI: click `EN / 中` to translate the whole site, including all 90 category names (15 categories + 79 subcategories); the choice is remembered
+- Full bilingual UI: click `EN / 中` to translate the whole site, including all 87 category names (12 categories + 79 subcategories); the choice is remembered
 - PWA: installable to desktop, browse the shell and lightweight data offline; press `?` for shortcuts
 - Userscript: summon a sidebar to search and copy from ChatGPT / Claude / Gemini / Midjourney / 即梦 pages
 
@@ -91,15 +91,15 @@ Caching rules live in `_headers`; after changing CSS / JS run `python tools/bump
 
 | Prompt detail · copy & save | Command palette ⌘K |
 | --- | --- |
-| <img src="docs/screenshots/features/07-detail.png?v=20261202" alt="Prompt detail"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261202" alt="Command palette"> |
+| <img src="docs/screenshots/features/07-detail.png?v=20261210" alt="Prompt detail"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261210" alt="Command palette"> |
 
 | Facet tags | Collections manager |
 | --- | --- |
-| <img src="docs/screenshots/features/03-facets.png?v=20261202" alt="Facet tags"> | <img src="docs/screenshots/features/08-collections.png?v=20261202" alt="Collections"> |
+| <img src="docs/screenshots/features/03-facets.png?v=20261210" alt="Facet tags"> | <img src="docs/screenshots/features/08-collections.png?v=20261210" alt="Collections"> |
 
 | English UI | Mobile |
 | --- | --- |
-| <img src="docs/screenshots/features/10-english-home.png?v=20261202" alt="English UI"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261202" alt="Mobile"> |
+| <img src="docs/screenshots/features/10-english-home.png?v=20261210" alt="English UI"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261210" alt="Mobile"> |
 
 </details>
 
@@ -113,7 +113,7 @@ shuixian-unified/          The site (self-contained, deployable as-is)
 ├── js/
 │   ├── base.js            Data loading, cards, lightbox, favourites
 │   ├── features.js        Variable filling / facets / search / palette / collections / i18n
-│   └── i18n.js            233 UI strings + 90 category names
+│   └── i18n.js            233 UI strings + 87 category names
 ├── data/                  Dataset
 ├── tools/                 Maintenance scripts (pinyin table, version bump, i18n injection, tests)
 ├── userscript/            Tampermonkey sidebar script
