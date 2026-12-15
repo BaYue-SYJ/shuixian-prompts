@@ -10,7 +10,7 @@
    ========================================================= */
 const App = (() => {
   // ---------- 配置 ----------
-  const ASSET_VERSION = '76';                        // 每次更新静态资源请 +1，并同步 HTML 里的 ?v=
+  const ASSET_VERSION = '77';                        // 每次更新静态资源请 +1，并同步 HTML 里的 ?v=
   const IMG_BASE = "https://r2.qqsrc.com";          // Cloudflare R2 公共图床
   const FAV_KEY = 'sx-boards-v2';
   const REC_KEY = 'sx-recent-v2';
@@ -172,8 +172,12 @@ const App = (() => {
 
   // ---------- 卡片渲染 ----------
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting){ const img = e.target; if (img.dataset.src){ img.src = img.dataset.src; img.removeAttribute('data-src'); } io.unobserve(img); } });
-  }, { rootMargin: '300px' });
+      entries.forEach(e => { if (e.isIntersecting){ const img = e.target; if (img.dataset.src){
+        // Keep images in the current viewport ahead of below-fold images in the network queue.
+        if (img.getBoundingClientRect().top < window.innerHeight) img.fetchPriority = 'high';
+        img.src = img.dataset.src; img.removeAttribute('data-src');
+      } io.unobserve(img); } });
+  }, { rootMargin: '220px' });
 
   function observeImages(c){ c.querySelectorAll('img.ph-img[data-src]').forEach(img => io.observe(img)); }
 
@@ -192,9 +196,9 @@ const App = (() => {
     const img = s.image;
     const { bg, main } = catColor(category);
     const wm = (catLabel(category) || '图').slice(0, 1);
-    const hint = '<span class="load-hint">' + esc(T('load_hint', '原图加载中，首次打开请稍候…')) + '</span>';
+    const hint = '<span class="load-hint" aria-hidden="true"><i></i></span>';
     const inner = img
-      ? `${hint}<img class="ph-img" data-src="${esc(imgUrl(img))}" alt="${esc(catLabel(category))}" onload="this.previousElementSibling?.remove()" onerror="this.style.display='none'">`
+      ? `${hint}<span class="wm" aria-hidden="true">${esc(wm)}</span><img class="ph-img" loading="lazy" decoding="async" fetchpriority="low" data-src="${esc(imgUrl(img))}" alt="${esc(s.title || catLabel(category))}" onload="this.closest('.ph').classList.add('image-ready');this.parentElement.querySelector('.load-hint')?.remove();this.parentElement.querySelector('.wm')?.remove()" onerror="this.parentElement.classList.add('image-error');this.parentElement.querySelector('.load-hint')?.remove();this.remove()">`
       : `<span class="wm">${esc(wm)}</span>`;
     // 卡片统一 3:4（视觉整齐，cover 裁切）；真实比例只在详情页用
     return `<div class="ph" style="background:linear-gradient(140deg,${bg} 0%,${main} 135%);">${inner}</div>`;

@@ -1,80 +1,85 @@
 <div align="center">
 
-<img src="shuixian-unified/images/icon.svg" width="96" alt="水仙的AI提示词">
+<img src="shuixian-unified/images/icon-192.png" width="84" alt="水仙的 AI 提示词">
 
-# 水仙的AI提示词
+# 水仙的 AI 提示词
 
-**5,736 条中文 AI 绘画提示词，检索 / 分类 / 一键复制，全部开源**
+**5,736 条中文 AI 绘画提示词：按主题探索、快速搜索、复制即用。**
 
-12 大类 · 79 细类 · 每条配效果图 · 无需登录
+12 大类 · 79 个细分主题 · 中英双语 · 无需登录
 
-[🖥 在线逛库](https://prompt.qqsrc.com/) ·
-[✨ 功能](#-功能) ·
-[🚀 部署](#-本地运行与部署) ·
-[🕘 更新日志](https://github.com/BaYue-SYJ/shuixian-prompts/releases) ·
-[English](README.en.md)
+[在线逛画廊](https://prompt.qqsrc.com/) · [功能介绍](#功能) · [本地运行与部署](#本地运行与部署) · [English](README.en.md)
+
+[![Latest release](https://img.shields.io/github/v/release/BaYue-SYJ/shuixian-prompts?label=latest%20release)](https://github.com/BaYue-SYJ/shuixian-prompts/releases/latest)
+[![Stars](https://img.shields.io/github/stars/BaYue-SYJ/shuixian-prompts?style=flat)](https://github.com/BaYue-SYJ/shuixian-prompts/stargazers)
+[![Forks](https://img.shields.io/github/forks/BaYue-SYJ/shuixian-prompts?style=flat)](https://github.com/BaYue-SYJ/shuixian-prompts/network/members)
 
 </div>
 
-<img src="docs/screenshots/features/01-home.png?v=20261210" alt="首页" width="100%">
+<img src="docs/screenshots/features/01-home.png?v=20261215" alt="水仙提示词花园首页" width="100%">
 
-## 这是什么
+## 项目简介
 
-一个**中文 AI 绘画提示词库**：把散落在各处的提示词整理到一起，配上生成效果图，让人能搜到、能看懂、能直接复制去用。
+水仙是一个免费、开源的中文 AI 绘画提示词花园。我们把适用于 Midjourney、Stable Diffusion、Flux、ChatGPT、Gemini、即梦、可灵、豆包、海螺等工具的提示词整理成可搜索、可筛选、可收藏的作品集，并为条目提供生成效果图，方便浏览和复用。
 
-提示词覆盖 Midjourney、Stable Diffusion、Flux、ChatGPT、Gemini，以及即梦、可灵、豆包、海螺、文心一格等国产模型。
-站点是**纯静态页面**，数据与代码全部开源；图片放在 Cloudflare R2，仓库里只有代码和 JSON 数据。
+站点采用纯静态架构：无需注册，也没有站点账号。收藏、备注和使用记录保存在当前浏览器中；作品图片由 Cloudflare R2 提供。
 
 **在线站点：<https://prompt.qqsrc.com/>**
 
-## 🖼️ 长什么样
+## 功能
 
-<img src="docs/screenshots/showcase/gallery.png?v=20261210" alt="画廊" width="100%">
+### 按主题发现灵感
 
-左边是分类树，12 大类 / 79 细类都带实时条数；右边卡片墙直接摆效果图，九宫格 / 列表两种视图，还能随机漫游。
-点开任意一张是灯箱，翻到详情就是完整提示词，一键复制。
+- **12 大类、79 个细分主题**：显示实时条数，桌面和平板上细分主题完整换行，手机上可横向浏览。
+- **快速搜索**：支持模糊匹配、标签和 ID 搜索，也支持拼音首字母，例如输入 `sbpk` 查找“赛博朋克”。
+- **组合筛选**：按分类、媒介、风格、色调筛选，并可只看已收藏、已备注或用过的提示词。
+- **多种浏览方式**：瀑布流或列表显示，可按最新、最热或随机排序。
 
-## 🎨 能出什么图
+### 复制、收藏与整理
 
-每条提示词都配一张实际效果图。下面 11 张，一个大类各挑一张 —— 图都是站点里的原图，没做二次处理
-（「（大凶）」是成人向分类，不在这里展示）：
+- **一键复制提示词**：包含参数模板的提示词可先填写参数，再复制成品。
+- **作品详情与灯箱**：查看完整提示词和多图作品，支持图片切换、下载与上下文浏览。
+- **收藏合集**：创建多个合集、整理顺序、跨合集移动，也可以导出或导入 JSON、Markdown、CSV。
+- **个人标记**：添加备注、记录使用状态；数据保存在本机浏览器。
 
-<table>
-<tr><td align="center" valign="top"><sub><b>动漫二次元 · 角色板</b></sub><br><img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261211" alt="动漫二次元 角色板" width="96%"></td><td align="center" valign="top"><sub><b>海报广告 · 城市字体</b></sub><br><img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261211" alt="海报广告 城市字体海报" width="96%"></td><td align="center" valign="top"><sub><b>人物写真 · 时尚大片</b></sub><br><img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261211" alt="人物写真 时尚" width="96%"></td><td align="center" valign="top"><sub><b>随手拍 · 家居夜景</b></sub><br><img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261211" alt="随手拍" width="96%"></td></tr>
-<tr><td align="center" valign="top"><sub><b>插画艺术 · 剪纸拼贴</b></sub><br><img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261211" alt="插画艺术 剪纸" width="96%"></td><td align="center" valign="top"><sub><b>其他 / 未归类 · 表情包</b></sub><br><img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261211" alt="其他未归类 表情包" width="96%"></td><td align="center" valign="top"><sub><b>产品电商 · 文创产品</b></sub><br><img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261211" alt="产品电商 冰箱贴" width="96%"></td><td align="center" valign="top"><sub><b>车辆机械 3D · 汽车海报</b></sub><br><img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261211" alt="车辆机械 3D 汽车海报" width="96%"></td></tr>
-<tr><td align="center" valign="top"><sub><b>游戏 · 机甲水墨</b></sub><br><img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261211" alt="游戏 机甲水墨" width="96%"></td><td align="center" valign="top"><sub><b>建筑空间场景 · 室内提案</b></sub><br><img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261211" alt="建筑空间场景 室内提案" width="96%"></td><td align="center" valign="top"><sub><b>晓兰 · 城市人像</b></sub><br><img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261211" alt="晓兰 城市人像" width="96%"></td></tr>
-</table>
+### 轻量、响应式的体验
 
-## ✨ 功能
+- **适配桌面、平板和手机**：分类浏览、搜索和卡片布局会随屏幕宽度调整。
+- **图片按需加载**：首屏附近的图片优先请求，其余图片滚动到附近时再加载。
+- **中英双语与 PWA**：可切换界面语言，也可安装到设备；离线时可打开应用外壳和已缓存内容。
+- **命令面板**：按 `Ctrl / ⌘ + K` 搜索页面、分类和常用功能；按 `?` 查看快捷键。
 
-**找**
+## 界面预览
 
-- 关键词搜索：模糊匹配，`海报设计` 也能命中「设计感海报」，结果里命中词高亮
-- 拼音首字母：输入 `sbpk` 直接出「赛博朋克」
-- 标签分面：媒介（12 种）/ 风格（16 种）/ 色调（8 种），带实时计数，可多选
-- 筛选器：只看有图 / 有备注 / 已收藏 / 用过的
-- 命令面板：`Ctrl / ⌘ + K` 一个框搜「功能 + 分类 + 提示词」
+| 首页 | 作品详情 |
+| --- | --- |
+| <img src="docs/screenshots/features/01-home.png?v=20261215" alt="首页" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261215" alt="作品详情" width="100%"> |
 
-**用**
+| 命令面板 | 收藏合集 |
+| --- | --- |
+| <img src="docs/screenshots/features/02-command-palette.png?v=20261215" alt="命令面板" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261215" alt="收藏合集" width="100%"> |
 
-- 一键复制提示词；模板里的 `{参数}` 原样保留，复制后自己替换
-- 图片下载（文件名自动用标题 + ID）、`#id=` 深链直达、灯箱 ‹ › 上下文翻页
-- 备注与「用过」标记：边打边存，只存在本机浏览器
+### 提示词效果示例
 
-**管理**
+以下示例展示不同主题的生成效果。作品由站点提示词生成，更多内容可在[在线画廊](https://prompt.qqsrc.com/)中浏览。
 
-- 收藏合集：多合集、拖拽排序、跨合集移动
-- 导出 Markdown / JSON / CSV（带 BOM，Excel 直接打开不乱码），也支持导回来
+| 动漫角色设定 | 海报设计 | 人像摄影 | 生活抓拍 |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261215" alt="动漫角色设定" width="100%"> | <img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261215" alt="城市海报" width="100%"> | <img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261215" alt="人像摄影" width="100%"> | <img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261215" alt="生活抓拍" width="100%"> |
 
-**其他**
+| 插画艺术 | 表情贴纸 | 产品设计 | 汽车视觉 |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261215" alt="剪纸插画" width="100%"> | <img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261215" alt="表情贴纸" width="100%"> | <img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261215" alt="文创产品" width="100%"> | <img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261215" alt="汽车视觉" width="100%"> |
 
-- 中英双语：点 `EN / 中` 整站换语言，含 87 个分类名的中英对照（12 大类 + 79 小类）；选择会被记住
-- PWA：可安装到桌面，离线能浏览外壳与轻量数据；快捷键按 `?` 查看
-- 油猴脚本：在 ChatGPT / Claude / Gemini / Midjourney / 即梦 页面召唤侧边栏搜索并复制
+| 游戏美术 | 空间设计 | 人物主题 |
+| --- | --- | --- |
+| <img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261215" alt="游戏机甲" width="100%"> | <img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261215" alt="空间设计" width="100%"> | <img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261215" alt="人物主题" width="100%"> |
 
-## 🚀 本地运行与部署
+> 成人向分类不在此处展示。
 
-必须走 HTTP，直接双击 HTML 会被 `fetch` 的跨域限制挡住：
+## 本地运行与部署
+
+本站通过 `fetch` 加载数据，请通过本地 HTTP 服务打开，不要直接双击 HTML 文件。
 
 ```bash
 git clone https://github.com/BaYue-SYJ/shuixian-prompts.git
@@ -82,101 +87,85 @@ cd shuixian-prompts
 python -m http.server 8094 --directory shuixian-unified
 ```
 
-打开 <http://localhost:8094/> 即可。
+然后访问 <http://localhost:8094/>。
 
-**部署**：`shuixian-unified/` 是自包含的静态目录，整个拖进 Cloudflare Pages 或任意静态空间就能上线。
-`_headers` 里已约定缓存策略，改完 CSS / JS 跑一次 `python tools/bump_version.py` 升 `?v=` 与 `ASSET_VERSION`，然后 Purge Cache。
+### 部署到 Cloudflare Pages
 
-<details>
-<summary>更多截图（提示词详情 / 命令面板 / 标签分面 / 收藏合集 / 英文版 / 手机端）</summary>
+将仓库中的 `shuixian-unified/` 作为静态站点根目录。直接上传时，上传该目录中的站点文件及子目录；连接 Git 构建时，将构建输出目录设为 `shuixian-unified`。项目无需安装依赖或运行打包命令。
 
-| 提示词详情 · 复制与收藏 | 命令面板 ⌘K |
-| --- | --- |
-| <img src="docs/screenshots/features/07-detail.png?v=20261210" alt="提示词详情"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261210" alt="命令面板"> |
+`_headers` 已配置静态资源缓存策略。修改 CSS、JavaScript、HTML 或 Service Worker 后，请同步更新对应资源版本和 Service Worker 缓存版本，再部署新文件。
 
-| 标签分面 | 收藏合集管理 |
-| --- | --- |
-| <img src="docs/screenshots/features/03-facets.png?v=20261210" alt="标签分面"> | <img src="docs/screenshots/features/08-collections.png?v=20261210" alt="收藏合集"> |
+## 项目结构
 
-| 英文版 | 手机端 |
-| --- | --- |
-| <img src="docs/screenshots/features/10-english-home.png?v=20261210" alt="英文版"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261210" alt="手机端"> |
-
-</details>
-
-## 📁 项目结构
-
-```
-shuixian-unified/          站点（自包含，可直接部署）
-├── index.html  gallery.html  categories.html  detail.html  search.html
-├── favorites.html  about.html  sponsor.html  submit.html  404.html
-├── components/  css/      组件与样式
-├── js/
-│   ├── base.js            数据加载、卡片、灯箱、收藏
-│   ├── features.js        变量填空 / 分面 / 搜索 / 命令面板 / 合集 / i18n 装配
-│   └── i18n.js            233 组中英文案 + 87 个分类名
-├── data/                  数据集
-├── tools/                 维护脚本（拼音表 / 版本号 / i18n 注入 / 回归测试）
-├── userscript/            油猴侧边栏脚本
-├── sw.js  manifest.webmanifest   PWA
-├── robots.txt  images/og-cover.png    SEO 与社交分享封面
-└── _headers               Cloudflare Pages 缓存策略
-docs/                      功能说明 + 界面截图
+```text
+shuixian-prompts/
+├── README.md                 中文说明
+├── README.en.md              English documentation
+├── LICENSE                   项目使用与署名约定
+├── docs/                     功能截图与示例图
+└── shuixian-unified/         可直接部署的静态站点
+    ├── index.html            首页
+    ├── gallery.html          提示词画廊
+    ├── detail.html           作品详情
+    ├── search.html           搜索
+    ├── favorites.html        收藏合集
+    ├── about.html            关于
+    ├── submit.html           投稿
+    ├── components/           页面组件
+    ├── css/                  样式
+    ├── js/                   页面逻辑与中英文案
+    ├── data/                 提示词、分类和拼音数据
+    ├── images/               站点图标与本地静态图片
+    ├── tools/                本地维护和校验脚本
+    ├── userscript/           浏览器用户脚本
+    ├── sw.js                 Service Worker
+    ├── manifest.webmanifest  PWA 配置
+    └── _headers              Cloudflare Pages 响应头
 ```
 
-> 历史版本的源码不在本仓库，归档在
-> [Awesome-shuixian-prompts-archive](https://github.com/BaYue-SYJ/Awesome-shuixian-prompts-archive)。
+## 数据与图片
 
-## 🗂 数据说明
+列表数据与完整提示词分开加载：画廊先读取轻量列表；打开详情或复制时，再按需读取完整提示词。
 
-采用**分层加载**：轻量列表负责首屏，完整数据在打开详情或复制时才按需加载。
-
-| 文件 | 内容 |
+| 文件 | 用途 |
 | --- | --- |
-| `data/list.part1~3.json` | 轻量列表（标题、分类、点赞、图片路径），首屏加载 |
-| `data/prompts.part1~3.json` | 完整数据（含 `prompt` 正文），按需加载 |
-| `data/meta.json` `data/categories.json` | 分类结构（大类 → 小类树 / 扁平映射） |
-| `data/pinyin.json` | 汉字 → 拼音首字母表，供拼音搜索用 |
+| `data/list.part1~3.json` | 标题、分类、图片路径和热度等列表数据 |
+| `data/prompts.part1~3.json` | 完整提示词正文 |
+| `data/meta.json`、`data/categories.json` | 分类结构和统计 |
+| `data/pinyin.json` | 拼音首字母搜索数据 |
 
-字段：`id` `title` `prompt` `image` `thumb` `images` `category` `likes` `w` `h`。
+作品图托管于 Cloudflare R2，站点通过 `js/base.js` 中的 `IMG_BASE` 地址加载。提示词和示例的原始版权归各自作者所有；本项目负责整理与展示。
 
-图片不随仓库分发：原图在 Cloudflare R2，站点通过 `https://r2.qqsrc.com` 加载，
-图床地址是 `js/base.js` 里的 `IMG_BASE` 常量。
-
-## 🔗 相关项目
+## 相关项目
 
 | 项目 | 说明 |
 | --- | --- |
-| [shuixian-manju-skills](https://github.com/BaYue-SYJ/shuixian-manju-skills) | 短剧漫剧 6 件套：从小说到成片的创作技能 |
-| [threads-ai-radar](https://github.com/BaYue-SYJ/threads-ai-radar) | Threads 爆款雷达，按互动量排榜 |
-| [zimeiti-workbuddy](https://github.com/BaYue-SYJ/zimeiti-workbuddy) | Creator Buddy：公众号 / 小红书 / 短视频创作工具箱 |
-| [web-html-image-skill](https://github.com/BaYue-SYJ/web-html-image-skill) | web-image：用 HTML/CSS 出图，不依赖生图模型 |
-| [Awesome-shuixian-prompts-archive](https://github.com/BaYue-SYJ/Awesome-shuixian-prompts-archive) | 本项目的历史版本归档 |
+| [shuixian-manju-skills](https://github.com/BaYue-SYJ/shuixian-manju-skills) | 短剧漫剧创作技能：从小说到成片的创作流程 |
+| [threads-ai-radar](https://github.com/BaYue-SYJ/threads-ai-radar) | 按互动量追踪 Threads 热门内容 |
+| [zimeiti-workbuddy](https://github.com/BaYue-SYJ/zimeiti-workbuddy) | 公众号、小红书与短视频创作工具箱 |
+| [web-html-image-skill](https://github.com/BaYue-SYJ/web-html-image-skill) | 使用 HTML/CSS 制作图片，不依赖生图模型 |
+| [Awesome-shuixian-prompts-archive](https://github.com/BaYue-SYJ/Awesome-shuixian-prompts-archive) | 本项目历史版本归档 |
 
-## 📄 许可
+## 许可
 
-采用**署名使用**协议：可自由学习、fork、二次开发、非商业转载，
-但请**保留出处并链接回本仓库**；衍生项目需写清来源；商业用途需先联系作者获取授权。详见 [LICENSE](LICENSE)。
+本项目采用署名使用协议：可学习、fork、二次开发和非商业转载；请保留出处并链接回本仓库，衍生项目需注明来源，商业使用需先联系作者授权。完整条款见 [LICENSE](LICENSE)。
 
-仓库内的提示词原文与图片来自公开渠道的整理与收录，**版权归各自原作者**，本项目只做整理、分类与展示。
-商用请自行确认权利来源。
+提示词与图片来自公开渠道的整理与收录，版权归各自原作者。使用者应自行确认素材的授权范围。
 
-## 💬 联系
+## 联系
 
-- 站点：<https://prompt.qqsrc.com/>
-- 公众号：**水仙的AI提示词** —— 会经常写一些 AI 工具与提示词相关的东西
-- 微信：**Kas2026** —— 公益免费交流群，不收取任何费用，喜欢技术的可以一起交流
-- 投稿、纠错、建议：欢迎开 [Issue](https://github.com/BaYue-SYJ/shuixian-prompts/issues)
+- 网站：<https://prompt.qqsrc.com/>
+- 公众号：**水仙的AI提示词**，分享 AI 工具与提示词相关内容。
+- 微信：**Kas2026**，公益交流群，不收取费用。
+- 投稿、纠错或建议：请提交 [GitHub Issue](https://github.com/BaYue-SYJ/shuixian-prompts/issues)。
 
 | 赞赏码 | 微信 | 公众号 |
 |:---:|:---:|:---:|
-| <img src="docs/reward-qr.jpg" width="180" alt="赞赏码"> | <img src="docs/wechat-qr.jpg" width="180" alt="微信"> | <img src="docs/wechat-mp-qr.jpg" width="180" alt="公众号"> |
+| <img src="docs/reward-qr.jpg?v=20261215" width="180" alt="赞赏码"> | <img src="docs/wechat-qr.jpg?v=20261215" width="180" alt="微信二维码"> | <img src="docs/wechat-mp-qr.jpg?v=20261215" width="180" alt="公众号二维码"> |
 
-## ❤️ 致谢
+## 致谢
 
-| 社区 | 说明 |
-| --- | --- |
-| [Linux.Do](https://linux.do) | 与社区分享、讨论和跟踪发展 —— 认可 LINUX DO 社区 |
+感谢 [Linux.Do](https://linux.do) 社区的交流、讨论与支持。
 
 ---
 
@@ -184,12 +173,6 @@ docs/                      功能说明 + 界面截图
 
 [![Star History Chart](https://api.star-history.com/svg?repos=BaYue-SYJ/shuixian-prompts&type=Date)](https://star-history.com/#BaYue-SYJ/shuixian-prompts&Date)
 
-<sub>
-
-**更新记录请看 [Releases](https://github.com/BaYue-SYJ/shuixian-prompts/releases)** —— 本 README 只描述项目本身，不随版本改动。
-
-如果这个库帮到你，点个 ⭐ 就是最大的支持。
-
-</sub>
+更新记录见 [GitHub Releases](https://github.com/BaYue-SYJ/shuixian-prompts/releases)。如果这个项目对你有帮助，欢迎点亮 ⭐。
 
 </div>

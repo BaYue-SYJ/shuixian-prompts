@@ -470,7 +470,7 @@
   /* ================= 快捷键帮助 ================= */
   function openHelp() {
     const rows = [
-      ['Ctrl / ⌘ + K', t('help_palette')], ['/', t('help_focus')], ['R', t('help_random')],
+      ['Ctrl / ⌘ + K', t('help_palette')], ['/', t('help_focus')],
       ['T', t('help_theme')], ['C', t('help_copy')],
       ['← / →', t('help_nav')], ['Esc', t('help_close')], ['?', t('help_help')],
     ];
@@ -1022,7 +1022,6 @@
           if (box) box.focus(); else openPalette();
           break;
         }
-        case 'r': case 'R': randomPrompt(); break;
         case 't': case 'T': { const b = $('#themeBtn'); if (b) b.click(); break; }
         case '?': openHelp(); break;
         case 'ArrowLeft': if (lbOpen) lbNav(-1); break;
@@ -1039,7 +1038,7 @@
   function addDice() {
     if ($('#fxDice')) return;
     const b = document.createElement('button');
-    b.id = 'fxDice'; b.className = 'dice-btn'; b.title = t('cmd_random') + ' (R)';
+    b.id = 'fxDice'; b.className = 'dice-btn'; b.title = t('cmd_random');
     b.textContent = '🎲';
     b.addEventListener('click', randomPrompt);
     document.body.appendChild(b);

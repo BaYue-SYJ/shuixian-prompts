@@ -11,8 +11,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;900&family=Noto+Sans+SC:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;900&family=Noto+Sans+SC:wght@400;700&family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;900&family=Noto+Sans+SC:wght@400;700&family=DM+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="css/base.css?v=76">
-<link rel="stylesheet" href="css/features.css?v=76">
+<link rel="stylesheet" href="css/base.css?v=77">
+<link rel="stylesheet" href="css/features.css?v=77">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png?v=1">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1">
@@ -47,6 +47,139 @@
   .filter-rail .rail-body{display:none;padding:0 14px 14px}
   .filter-rail.open .rail-body{display:block}
 }
+
+/* Gallery preview refresh: keep the garden palette, add a calmer editorial masthead. */
+.gallery-head{position:relative;overflow:hidden;margin:0 0 28px;padding:48px 0 38px;
+  border-bottom:1px solid var(--line);background:
+    radial-gradient(ellipse at 83% 10%,rgba(79,179,201,.2),transparent 31%),
+    radial-gradient(ellipse at 12% 100%,rgba(44,140,171,.08),transparent 34%),var(--surface-2)}
+.gallery-head::after{content:"";position:absolute;width:390px;height:390px;right:-90px;top:-225px;
+  border:1px solid rgba(44,140,171,.14);border-radius:50%;box-shadow:0 0 0 34px rgba(44,140,171,.035),0 0 0 72px rgba(44,140,171,.025);pointer-events:none}
+.gallery-head .shell{position:relative;z-index:1}
+.gallery-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.gallery-hero-copy{max-width:750px}
+.gallery-hero .eyebrow{margin:0 0 12px;color:var(--garden);letter-spacing:.2em}
+.gallery-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(36px,5vw,62px);line-height:1.15;
+  margin:0;letter-spacing:-.035em;max-width:700px}
+.gallery-hero .sub{margin:14px 0 0;color:var(--ink-2);font-size:15px;max-width:580px;line-height:1.8}
+.gallery-total{flex:none;min-width:180px;padding:17px 22px 16px;border:1px solid rgba(44,140,171,.18);
+  border-radius:20px;background:color-mix(in srgb,var(--surface) 82%,transparent);box-shadow:var(--shadow-sm);backdrop-filter:blur(12px)}
+.gallery-total strong{display:block;font-family:var(--serif);font-size:38px;line-height:1;color:var(--garden);letter-spacing:-.04em}
+.gallery-total span{display:block;margin-top:8px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em}
+body[data-page="gallery"] main>.shell{padding-top:8px}
+body[data-page="gallery"] .gallery-layout{grid-template-columns:228px minmax(0,1fr);gap:24px}
+body[data-page="gallery"] .filter-rail{border-radius:20px;border-color:color-mix(in srgb,var(--garden) 15%,var(--line));box-shadow:0 8px 28px rgba(24,70,80,.045)}
+body[data-page="gallery"] .gallery-tools .gal-search{border-radius:14px;background:var(--surface);box-shadow:0 6px 22px rgba(24,70,80,.05)}
+body[data-page="gallery"] .gallery-bar{padding:3px 2px 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+body[data-page="gallery"] .card{border-radius:18px;border-color:color-mix(in srgb,var(--ink) 8%,var(--line));box-shadow:0 5px 18px rgba(18,49,57,.055)}
+body[data-page="gallery"] .card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(18,49,57,.14)}
+body[data-page="gallery"] .card .body{padding:14px 15px 17px}
+body[data-page="gallery"] .card .thumb .cat-pill{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--surface) 90%,transparent)}
+body[data-page="gallery"] .card .ph{overflow:hidden}
+body[data-page="gallery"] .card .ph:not(.image-ready)::before{content:"";position:absolute;inset:-50%;z-index:1;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.18) 49%,transparent 60%);transform:translateX(-35%);animation:galleryShimmer 1.8s ease-in-out infinite}
+@keyframes galleryShimmer{to{transform:translateX(35%)}}
+body[data-page="gallery"] .card .ph-img{opacity:0;transition:opacity .35s ease}
+body[data-page="gallery"] .card .ph.image-ready .ph-img{opacity:1}
+body[data-page="gallery"] .card .ph.image-error{display:grid;place-items:center}
+body[data-page="gallery"] .card .ph.image-error .wm{position:static;font-size:54px;color:rgba(255,255,255,.72)}
+body[data-page="gallery"] .load-hint{z-index:2}
+body[data-page="gallery"] .load-hint i{display:block;width:24px;height:24px;border:2px solid rgba(255,255,255,.4);
+  border-top-color:#fff;border-radius:50%;animation:gallerySpin .75s linear infinite}
+@keyframes gallerySpin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.gallery-head{padding:34px 0 28px}.gallery-hero{align-items:flex-start;flex-direction:column;gap:18px}
+  .gallery-total{min-width:0;display:flex;align-items:center;gap:12px;padding:12px 16px}.gallery-total strong{font-size:28px}.gallery-total span{margin:0}}
+@media(max-width:560px){.gallery-head{padding:27px 0 24px;margin-bottom:20px}.gallery-hero h1{font-size:clamp(32px,9vw,42px)}
+  .gallery-hero .sub{font-size:14px;margin-top:10px}.gallery-total{padding:10px 14px}.gallery-total strong{font-size:25px}}
+
+/* Full-width, touch-friendly category navigation for desktop, tablet and mobile. */
+.category-explorer{margin:0 0 22px;padding:17px 20px 12px;border:1px solid var(--line);border-radius:20px;
+  background:var(--surface);box-shadow:0 6px 24px rgba(18,49,57,.045)}
+.category-explorer-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.category-explorer-head .eyebrow{margin:0 0 3px;color:var(--garden);font-size:10px;letter-spacing:.16em}
+.category-explorer-head h2{margin:0;font-family:var(--serif);font-weight:800;font-size:17px;line-height:1.25}
+.category-explorer-actions{display:flex;align-items:center;gap:7px;flex:none}
+.category-scroll{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--ink-2);font-size:25px;line-height:1;transition:.16s}
+.category-scroll:hover:not(:disabled){color:var(--garden);border-color:var(--garden)}
+.category-scroll:disabled{opacity:.32;cursor:default}
+.category-clear{padding:7px 10px;color:var(--garden);font-size:12px;font-weight:700;white-space:nowrap}
+.category-clear:hover{text-decoration:underline}
+.category-track-wrap{position:relative;min-width:0}
+.category-track{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;
+  padding:3px 2px 10px;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.category-track::-webkit-scrollbar,.subcategory-track::-webkit-scrollbar{display:none}
+.category-chip,.subcategory-chip{flex:0 0 auto;min-height:42px;display:inline-flex;align-items:center;gap:8px;
+  padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);
+  font-size:13px;font-weight:650;white-space:nowrap;scroll-snap-align:start;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.category-chip:hover,.subcategory-chip:hover{border-color:var(--garden);color:var(--garden);transform:translateY(-1px)}
+.category-chip.active{background:var(--garden);border-color:var(--garden);color:#fff;box-shadow:0 4px 12px rgba(44,140,171,.2)}
+.category-chip.contains-active{border-color:color-mix(in srgb,var(--garden) 45%,var(--line));color:var(--garden)}
+.category-chip .n,.subcategory-chip .n{font-size:11px;font-weight:500;opacity:.7}
+.category-chip.active .n{opacity:.85}
+.subcategory-panel{display:flex;align-items:flex-start;gap:13px;padding-top:11px;border-top:1px solid var(--line)}
+.subcategory-panel[hidden]{display:none!important}
+.subcategory-label{flex:none;padding:10px 0 0;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.subcategory-track-wrap{flex:1;min-width:0}
+.subcategory-track{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0;overflow:visible;
+  padding:2px 2px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+.subcategory-actions{display:none;align-items:flex-start;gap:4px;flex:none}
+.subcategory-chip{min-height:36px;padding:0 12px;font-size:12px;background:var(--surface-2);border-color:transparent}
+.subcategory-chip.active{background:var(--garden-050);border-color:color-mix(in srgb,var(--garden) 35%,var(--line));color:var(--garden)}
+.category-chip:focus-visible,.subcategory-chip:focus-visible,.category-scroll:focus-visible,.category-clear:focus-visible{outline:3px solid color-mix(in srgb,var(--garden) 45%,transparent);outline-offset:2px}
+body[data-page="gallery"] .gallery-layout{display:block}
+body[data-page="gallery"] .gallery-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);align-items:center;gap:12px;margin-bottom:12px}
+body[data-page="gallery"] .gallery-tools #fxFilterBarSlot{min-width:0}
+body[data-page="gallery"] .gallery-tools .filter-bar{margin-bottom:0}
+body[data-page="gallery"] .gallery-tools .gal-search{width:100%;min-width:0}
+body[data-page="gallery"] .gallery-bar{display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+body[data-page="gallery"] .gallery-bar .spacer{display:block;flex:1}
+@media(max-width:760px){
+  .category-explorer{margin-bottom:16px;padding:13px 13px 9px;border-radius:16px}
+  .category-explorer-head{margin-bottom:7px}
+  .category-explorer-head h2{font-size:15px}
+  .category-explorer-actions{gap:5px}
+  .category-scroll{width:31px;height:31px}
+  .category-clear{padding:6px 5px;font-size:11.5px}
+  .category-track{gap:7px;padding-bottom:8px}
+  .category-chip{min-height:40px;padding:0 12px;font-size:12.5px}
+  .subcategory-panel{gap:9px;padding-top:9px}
+  .subcategory-label{padding-top:9px;font-size:10px}
+  .subcategory-track{gap:6px;padding-bottom:6px}
+  .subcategory-chip{min-height:34px;padding:0 10px;font-size:11.5px}
+  .subcategory-panel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start}
+  .subcategory-track{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}
+  .subcategory-actions{display:flex}
+  .subcategory-scroll{width:28px;height:28px;font-size:21px}
+  body[data-page="gallery"] .gallery-tools{grid-template-columns:minmax(0,1fr);gap:9px}
+  body[data-page="gallery"] .gallery-tools .gal-search{order:0;height:46px}
+  body[data-page="gallery"] .gallery-tools #fxFilterBarSlot{order:1}
+  body[data-page="gallery"] .gallery-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+  body[data-page="gallery"] .gallery-bar .spacer{display:none}
+  body[data-page="gallery"] .gallery-bar .count{font-size:14px}
+  body[data-page="gallery"] .sort-select{min-width:88px;max-width:108px}
+}
+@media(max-width:420px){
+  .gallery-head{padding:22px 0 19px;margin-bottom:15px}
+  .gallery-hero{gap:12px}
+  .gallery-hero .eyebrow{font-size:9px;margin-bottom:7px}
+  .gallery-hero h1{font-size:32px}
+  .gallery-hero .sub{font-size:13px;line-height:1.65;margin-top:8px}
+  .gallery-total{padding:8px 12px;gap:9px}
+  .gallery-total strong{font-size:22px}
+  .gallery-total span{font-size:10px}
+  .category-explorer-head .eyebrow{display:none}
+  .category-explorer-head h2{font-size:14px}
+  .category-scroll{width:27px;height:27px;font-size:21px}
+  .subcategory-actions{gap:2px}
+  .subcategory-scroll{width:24px;height:24px;font-size:19px}
+  body[data-page="gallery"] .gallery-tools .filter-bar{gap:8px}
+  body[data-page="gallery"] .gallery-tools .filter-bar .fb-label{font-size:11px}
+  body[data-page="gallery"] .gallery-tools .switch{min-height:38px;padding:7px 11px;font-size:12px}
+  body[data-page="gallery"] .gallery-bar{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  body[data-page="gallery"] .view-toggles button{width:36px;height:36px}
+  body[data-page="gallery"] .sort-select{min-width:78px;padding:7px 9px;font-size:12px}
+}
 </style>
 <meta name="description" content="按分类浏览 5,736 条 AI 图像提示词：人物写真、动漫二次元、海报广告、插画艺术、产品电商、游戏、建筑空间、随手拍 等 12 大类。">
 <link rel="canonical" href="https://prompt.qqsrc.com/gallery.html">
@@ -64,26 +197,42 @@
 <body data-page="gallery">
 <div id="headerHost"></div>
 <main>
-  <div class="page-head"><div class="shell">
-    <p data-i18n="gal_eyebrow" class="eyebrow">Gallery</p>
-    <h1 data-i18n="gal_h1">提示词画廊</h1>
-  </div></div>
+  <section class="gallery-head">
+    <div class="shell gallery-hero">
+      <div class="gallery-hero-copy">
+        <p data-i18n="gal_eyebrow" class="eyebrow">Gallery · Prompt Garden</p>
+        <h1 data-i18n="gal_h1">提示词画廊</h1>
+        <p class="sub" data-i18n="gal_intro">从一张张作品出发，找到下一次创作的灵感。按主题浏览，复制提示词，也可以慢慢收藏。</p>
+      </div>
+      <div class="gallery-total"><strong data-sx-count="total">5,736</strong><span data-i18n="gal_total_label">精选提示词 · 持续生长</span></div>
+    </div>
+  </section>
 
   <div class="shell">
-    <div class="gallery-layout">
-      <!-- FILTER RAIL：窄屏折叠成一行，点标题展开 -->
-      <aside class="filter-rail" id="filterRail">
-        <button class="rail-toggle" id="railToggle" type="button" aria-expanded="false" aria-controls="railBody">
-          <span data-i18n="gal_all_cats">全部分类</span>
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="rail-body" id="railBody">
-          <h4>全部分类</h4>
-          <div class="filter-group" id="filterGroup"></div>
-          <div style="margin-top:6px"><button data-i18n="gal_clear" class="chip" id="clearFilter">清除筛选</button></div>
+    <section class="category-explorer" aria-label="分类筛选">
+      <div class="category-explorer-head">
+        <div><p class="eyebrow" data-i18n="gal_browse_label">浏览主题</p><h2 data-i18n="gal_all_cats">全部分类</h2></div>
+        <div class="category-explorer-actions">
+          <button class="category-scroll" id="catScrollPrev" type="button" aria-label="向左浏览分类" data-i18n-title="gal_cat_scroll_prev" title="向左浏览分类">‹</button>
+          <button class="category-scroll" id="catScrollNext" type="button" aria-label="向右浏览分类" data-i18n-title="gal_cat_scroll_next" title="向右浏览分类">›</button>
+          <button data-i18n="gal_clear" class="category-clear" id="clearFilter" type="button">清除筛选</button>
         </div>
-      </aside>
-
+      </div>
+      <div class="category-track-wrap">
+        <div class="filter-group category-track" id="filterGroup" role="group" aria-label="主分类"></div>
+      </div>
+      <div class="subcategory-panel" id="subcategoryPanel" hidden>
+        <span class="subcategory-label" data-i18n="gal_subcategories">细分主题</span>
+        <div class="subcategory-track-wrap">
+          <div class="subcategory-track" id="subcategoryGroup" role="group" aria-label="细分类"></div>
+        </div>
+        <div class="subcategory-actions">
+          <button class="category-scroll subcategory-scroll" id="subScrollPrev" type="button" aria-label="向左浏览细分主题" title="向左浏览细分主题">‹</button>
+          <button class="category-scroll subcategory-scroll" id="subScrollNext" type="button" aria-label="向右浏览细分主题" title="向右浏览细分主题">›</button>
+        </div>
+      </div>
+    </section>
+    <div class="gallery-layout">
       <!-- RESULTS -->
       <section>
         <!-- 筛选条 + 搜索框同一行：筛选开关在左，搜索框占右侧 -->
@@ -117,9 +266,9 @@
   </div>
 </main>
 <div id="footerHost"></div>
-<script src="js/base.js?v=76"></script>
-<script src="js/i18n.js?v=76"></script>
-<script src="js/features.js?v=76"></script>
+<script src="js/base.js?v=77"></script>
+<script src="js/i18n.js?v=79"></script>
+<script src="js/features.js?v=78"></script>
 <script>
 App.init({ page:'gallery', onReady:function(){
   const D = App.D;
@@ -145,61 +294,90 @@ App.init({ page:'gallery', onReady:function(){
   }
   syncSeedUrl();
 
-  /* ---------- 左侧分类栏 ---------- */
+  /* ---------- 横向分类导航 ---------- */
   const MULTI = '多图';                 // 跨类标签：一条提示词带多张图，原分类不变
   const isMulti = App.isMulti;
   const multiCount = D.samples.filter(isMulti).length;
   const fg = $('#filterGroup');
-  fg.innerHTML = `<div class="maj multi" data-maj="${MULTI}">
-      <button type="button"><span>${FX.esc(FX.t('multi_tag'))} <span style="color:var(--muted);font-weight:500">· ${multiCount}</span></span></button>
-    </div>` + D.majors.map(m => {
-    // 没有子类的大类：本身就是可点选的一级入口（跨类的「多图」走 .maj.multi 分支）
-    if (!m.subs.length) {
-      return `<div class="maj leaf" data-maj="${m.name}">
-        <button type="button"><span>${FX.esc(FX.catName(m.name))} <span style="color:var(--muted);font-weight:500">· ${m.count}</span></span></button>
-      </div>`;
+  const subPanel = $('#subcategoryPanel'), subGroup = $('#subcategoryGroup');
+  const categoryChip = (cat, label, count, cls = 'category-chip', selected = false) =>
+    `<button type="button" class="${cls}${selected ? ' active' : ''}" data-cat="${FX.esc(cat)}" aria-pressed="${selected ? 'true' : 'false'}"><span>${FX.esc(label)}</span><span class="n">${count}</span></button>`;
+  fg.innerHTML = categoryChip('全部', FX.t('gal_all_cats'), D.samples.length) +
+    categoryChip(MULTI, FX.t('multi_tag'), multiCount) +
+    D.majors.map(m => categoryChip(m.name, FX.catName(m.name), m.count)).join('');
+
+  const subPrev = $('#subScrollPrev'), subNext = $('#subScrollNext');
+  if (subPrev) subPrev.setAttribute('aria-label', FX.t('gal_subcat_scroll_prev'));
+  if (subNext) subNext.setAttribute('aria-label', FX.t('gal_subcat_scroll_next'));
+  function syncSubcategoryScrollControls(){
+    const max = Math.max(0, subGroup.scrollWidth - subGroup.clientWidth);
+    if (subPrev) subPrev.disabled = subGroup.scrollLeft <= 1;
+    if (subNext) subNext.disabled = subGroup.scrollLeft >= max - 1;
+  }
+  if (subPrev) subPrev.addEventListener('click', () => subGroup.scrollBy({ left: -Math.max(180, subGroup.clientWidth * .72), behavior: 'smooth' }));
+  if (subNext) subNext.addEventListener('click', () => subGroup.scrollBy({ left: Math.max(180, subGroup.clientWidth * .72), behavior: 'smooth' }));
+  subGroup.addEventListener('scroll', syncSubcategoryScrollControls, { passive: true });
+  window.addEventListener('resize', syncSubcategoryScrollControls);
+
+  const majorForSelection = () => D.majors.find(m => m.name === state.cat) || D.majors.find(m => m.name === sub2maj[state.cat]);
+  function revealSelectedSubcategory(){
+    const selected = subGroup.querySelector('.subcategory-chip.active');
+    if (selected){
+      const track = subGroup.getBoundingClientRect(), chip = selected.getBoundingClientRect();
+      if (chip.left < track.left + 3) subGroup.scrollBy({ left: chip.left - track.left - 10, behavior: 'smooth' });
+      else if (chip.right > track.right - 3) subGroup.scrollBy({ left: chip.right - track.right + 10, behavior: 'smooth' });
     }
-    const open = (m.name === state.cat || sub2maj[state.cat] === m.name) ? 'open' : '';
-    const activeSub = (sub2maj[state.cat] === m.name) ? state.cat : '';
-    // data-cat / data-maj 保持中文原名（用于筛选与 URL），只有显示文字走翻译
-    const subs = m.subs.map(s => `<button data-cat="${s.name}" class="${s.name === activeSub ? 'active' : ''}">${FX.esc(FX.catName(s.name))}<span class="n">${s.count}</span></button>`).join('');
-    return `<div class="maj ${open}" data-maj="${m.name}">
-      <button><span>${FX.esc(FX.catName(m.name))} <span style="color:var(--muted);font-weight:500">· ${m.count}</span></span>
-        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="sublist">${subs}</div></div>`;
-  }).join('');
-  // 窄屏：分类栏折叠/展开
-  const railEl = $('#filterRail'), railBtn = $('#railToggle');
-  const collapseRail = () => {
-    if (!railEl) return;
-    railEl.classList.remove('open');
-    if (railBtn) railBtn.setAttribute('aria-expanded', 'false');
-  };
-  if (railBtn) railBtn.addEventListener('click', () => {
-    const open = railEl.classList.toggle('open');
-    railBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    syncSubcategoryScrollControls();
+  }
+  function renderSubcategories(){
+    const major = majorForSelection();
+    if (!major || !major.subs.length || (major.subs.length === 1 && major.subs[0].name === major.name)){
+      subPanel.hidden = true; subGroup.innerHTML = ''; return;
+    }
+    subPanel.hidden = false;
+    const allLabel = `${FX.t('gal_all_cats')} · ${FX.catName(major.name)}`;
+    subGroup.innerHTML = categoryChip(major.name, allLabel, major.count, 'subcategory-chip', state.cat === major.name) +
+      major.subs.map(s => categoryChip(s.name, FX.catName(s.name), s.count, 'subcategory-chip', state.cat === s.name)).join('');
+    subGroup.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+      state.cat = b.dataset.cat; state.shown = 24; syncFilterUI(); refreshAll();
+    }));
+    revealSelectedSubcategory();
+  }
+  fg.addEventListener('click', e => {
+    const b = e.target.closest('button[data-cat]'); if (!b) return;
+    state.cat = b.dataset.cat; state.shown = 24; syncFilterUI(); refreshAll();
   });
 
-  // 一级可点选入口（多图 / 无子类的大类）
-  fg.querySelectorAll('.maj.multi>button, .maj.leaf>button').forEach(b => b.addEventListener('click', () => {
-    state.cat = b.parentElement.dataset.maj; state.shown = 24; syncFilterUI(); refreshAll();
-    if (window.innerWidth <= 860) collapseRail();     // 选完自动收起，直接看结果
-  }));
-  fg.querySelectorAll('.maj:not(.multi):not(.leaf)>button').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
-  fg.querySelectorAll('.sublist button').forEach(b => b.addEventListener('click', () => {
-    state.cat = b.dataset.cat; state.shown = 24; syncFilterUI(); refreshAll();
-    if (window.innerWidth <= 860) collapseRail();
-  }));
+  const catPrev = $('#catScrollPrev'), catNext = $('#catScrollNext');
+  if (catPrev) catPrev.setAttribute('aria-label', FX.t('gal_cat_scroll_prev'));
+  if (catNext) catNext.setAttribute('aria-label', FX.t('gal_cat_scroll_next'));
+  function syncCatScrollControls(){
+    const max = Math.max(0, fg.scrollWidth - fg.clientWidth);
+    if (catPrev) catPrev.disabled = fg.scrollLeft <= 1;
+    if (catNext) catNext.disabled = fg.scrollLeft >= max - 1;
+  }
+  if (catPrev) catPrev.addEventListener('click', () => fg.scrollBy({ left: -Math.max(220, fg.clientWidth * .72), behavior: 'smooth' }));
+  if (catNext) catNext.addEventListener('click', () => fg.scrollBy({ left: Math.max(220, fg.clientWidth * .72), behavior: 'smooth' }));
+  fg.addEventListener('scroll', syncCatScrollControls, { passive: true });
+  window.addEventListener('resize', syncCatScrollControls);
 
   function syncFilterUI(){
-    fg.querySelectorAll('.maj.multi>button, .maj.leaf>button').forEach(b => {
-      b.classList.toggle('active', b.parentElement.dataset.maj === state.cat);
+    const parentName = sub2maj[state.cat];
+    fg.querySelectorAll('.category-chip').forEach(b => {
+      const selected = b.dataset.cat === state.cat;
+      const containsSelected = !!parentName && b.dataset.cat === parentName && !selected;
+      b.classList.toggle('active', selected);
+      b.classList.toggle('contains-active', containsSelected);
+      b.setAttribute('aria-pressed', selected ? 'true' : 'false');
     });
-    fg.querySelectorAll('.maj:not(.multi):not(.leaf)').forEach(mj => {
-      const open = (mj.dataset.maj === state.cat || sub2maj[state.cat] === mj.dataset.maj);
-      mj.classList.toggle('open', open);
-      mj.querySelectorAll('.sublist button').forEach(b => b.classList.toggle('active', b.dataset.cat === state.cat));
-    });
+    const activeChip = fg.querySelector('.category-chip.active, .category-chip.contains-active');
+    if (activeChip){
+      const track = fg.getBoundingClientRect(), chip = activeChip.getBoundingClientRect();
+      if (chip.left < track.left + 4) fg.scrollBy({ left: chip.left - track.left - 12, behavior: 'smooth' });
+      else if (chip.right > track.right - 4) fg.scrollBy({ left: chip.right - track.right + 12, behavior: 'smooth' });
+    }
+    renderSubcategories();
+    syncCatScrollControls();
   }
 
   /* ---------- 数据池 / 筛选 ---------- */
