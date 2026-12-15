@@ -35,15 +35,8 @@ The site is fully static. No registration or site account is required. Favorites
 - **Combined filters** for category, medium, style, and color, plus saved, noted, or previously used prompts.
 - **Multiple views and sorting**: masonry or list, sorted by newest, most liked, or random.
 
-| Desktop: subcategories wrap into full rows | Tablet: categories adapt to the screen |
-| --- | --- |
-| <img src="docs/screenshots/features/category-nav-desktop.png?v=20261215b" alt="Desktop gallery categories" width="100%"> | <img src="docs/screenshots/features/category-nav-tablet.png?v=20261215b" alt="Tablet gallery categories" width="100%"> |
 
-| Mobile: current categories | Mobile: continue scrolling |
-| --- | --- |
-| <img src="docs/screenshots/features/category-nav-mobile.png?v=20261215b" alt="Mobile category row" width="100%"> | <img src="docs/screenshots/features/category-nav-mobile-next.png?v=20261215b" alt="Additional mobile subcategories after scrolling" width="100%"> |
 
-<img src="docs/screenshots/showcase/gallery.png?v=20261215b" alt="Updated gallery layout and prompt card examples" width="100%">
 
 ### Copy, save, and organize
 
@@ -52,9 +45,6 @@ The site is fully static. No registration or site account is required. Favorites
 - **Collections** with multiple boards, reordering, moving prompts between boards, and JSON, Markdown, or CSV import and export.
 - **Personal notes and usage markers** stored locally in the current browser.
 
-| Faceted filters | Chinese city poster details · ID #3843 | Collections |
-| --- | --- | --- |
-| <img src="docs/screenshots/features/03-facets.png?v=20261215b" alt="Medium, style, and color filters" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261215b" alt="Chinese city landmark poster prompt, ID 3843" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261215b" alt="Multiple prompt collections" width="100%"> |
 
 ### A responsive, lightweight experience
 
