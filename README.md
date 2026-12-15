@@ -35,12 +35,26 @@
 - **组合筛选**：按分类、媒介、风格、色调筛选，并可只看已收藏、已备注或用过的提示词。
 - **多种浏览方式**：瀑布流或列表显示，可按最新、最热或随机排序。
 
+| 桌面端：细分主题完整换行 | 平板端：分类与小类自适应 |
+| --- | --- |
+| <img src="docs/screenshots/features/category-nav-desktop.png?v=20261215b" alt="桌面端画廊分类导航" width="100%"> | <img src="docs/screenshots/features/category-nav-tablet.png?v=20261215b" alt="平板端画廊分类导航" width="100%"> |
+
+| 手机端：当前分类 | 手机端：横向继续浏览 |
+| --- | --- |
+| <img src="docs/screenshots/features/category-nav-mobile.png?v=20261215b" alt="手机端分类栏当前视图" width="100%"> | <img src="docs/screenshots/features/category-nav-mobile-next.png?v=20261215b" alt="手机端横向浏览后续细分主题" width="100%"> |
+
+<img src="docs/screenshots/showcase/gallery.png?v=20261215b" alt="新画廊布局与提示词卡片示例" width="100%">
+
 ### 复制、收藏与整理
 
 - **一键复制提示词**：包含参数模板的提示词可先填写参数，再复制成品。
 - **作品详情与灯箱**：查看完整提示词和多图作品，支持图片切换、下载与上下文浏览。
 - **收藏合集**：创建多个合集、整理顺序、跨合集移动，也可以导出或导入 JSON、Markdown、CSV。
 - **个人标记**：添加备注、记录使用状态；数据保存在本机浏览器。
+
+| 标签筛选 | 中国城市海报详情 · ID #3843 | 收藏合集 |
+| --- | --- | --- |
+| <img src="docs/screenshots/features/03-facets.png?v=20261215b" alt="媒介、风格和色调筛选" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261215b" alt="中国城市地标海报作品详情，ID 3843" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261215b" alt="多合集收藏管理" width="100%"> |
 
 ### 轻量、响应式的体验
 
@@ -51,13 +65,13 @@
 
 ## 界面预览
 
-| 首页 | 作品详情 |
+| 首页 | 命令面板 |
 | --- | --- |
-| <img src="docs/screenshots/features/01-home.png?v=20261215" alt="首页" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261215" alt="作品详情" width="100%"> |
+| <img src="docs/screenshots/features/01-home.png?v=20261215b" alt="首页" width="100%"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261215b" alt="命令面板" width="100%"> |
 
-| 命令面板 | 收藏合集 |
+| English home | 手机端导航 |
 | --- | --- |
-| <img src="docs/screenshots/features/02-command-palette.png?v=20261215" alt="命令面板" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261215" alt="收藏合集" width="100%"> |
+| <img src="docs/screenshots/features/10-english-home.png?v=20261215b" alt="英文首页" width="100%"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261215b" alt="手机端导航菜单" width="100%"> |
 
 ### 提示词效果示例
 
