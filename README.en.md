@@ -16,7 +16,7 @@
 
 </div>
 
-<img src="docs/screenshots/features/01-home.png?v=20261215" alt="Shuixian prompt garden home page" width="100%">
+<img src="docs/screenshots/features/01-home.png?v=20261216" alt="Shuixian prompt garden home page" width="100%">
 
 ## About
 
@@ -35,8 +35,15 @@ The site is fully static. No registration or site account is required. Favorites
 - **Combined filters** for category, medium, style, and color, plus saved, noted, or previously used prompts.
 - **Multiple views and sorting**: masonry or list, sorted by newest, most liked, or random.
 
+| Desktop: subcategories wrap into full rows | Tablet: categories adapt to the screen |
+| --- | --- |
+| <img src="docs/screenshots/features/category-nav-desktop.png?v=20261216" alt="Desktop gallery categories" width="100%"> | <img src="docs/screenshots/features/category-nav-tablet.png?v=20261216" alt="Tablet gallery categories" width="100%"> |
 
+| Mobile: current categories | Mobile: continue scrolling |
+| --- | --- |
+| <img src="docs/screenshots/features/category-nav-mobile.png?v=20261216" alt="Mobile category row" width="100%"> | <img src="docs/screenshots/features/category-nav-mobile-next.png?v=20261216" alt="Additional mobile subcategories after scrolling" width="100%"> |
 
+<img src="docs/screenshots/showcase/gallery.png?v=20261216" alt="Updated gallery layout and prompt card examples" width="100%">
 
 ### Copy, save, and organize
 
@@ -45,6 +52,9 @@ The site is fully static. No registration or site account is required. Favorites
 - **Collections** with multiple boards, reordering, moving prompts between boards, and JSON, Markdown, or CSV import and export.
 - **Personal notes and usage markers** stored locally in the current browser.
 
+| Faceted filters | Chinese city poster details · ID #3843 | Collections |
+| --- | --- | --- |
+| <img src="docs/screenshots/features/03-facets.png?v=20261216" alt="Medium, style, and color filters" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261216" alt="Chinese city landmark poster prompt, ID 3843" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261216" alt="Multiple prompt collections" width="100%"> |
 
 ### A responsive, lightweight experience
 
@@ -57,11 +67,11 @@ The site is fully static. No registration or site account is required. Favorites
 
 | Home page | Command palette |
 | --- | --- |
-| <img src="docs/screenshots/features/01-home.png?v=20261215b" alt="Home page" width="100%"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261215b" alt="Command palette" width="100%"> |
+| <img src="docs/screenshots/features/01-home.png?v=20261216" alt="Home page" width="100%"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261216" alt="Command palette" width="100%"> |
 
 | English home | Mobile navigation |
 | --- | --- |
-| <img src="docs/screenshots/features/10-english-home.png?v=20261215b" alt="English home page" width="100%"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261215b" alt="Mobile navigation menu" width="100%"> |
+| <img src="docs/screenshots/features/10-english-home.png?v=20261216" alt="English home page" width="100%"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261216" alt="Mobile navigation menu" width="100%"> |
 
 ### Prompt examples
 
@@ -69,15 +79,15 @@ These examples show artwork generated from prompts in the site. Browse more in t
 
 | Anime character sheet | Poster design | Portrait photography | Everyday photography |
 | --- | --- | --- | --- |
-| <img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261215" alt="Anime character sheet" width="100%"> | <img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261215" alt="City poster" width="100%"> | <img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261215" alt="Portrait photography" width="100%"> | <img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261215" alt="Everyday photography" width="100%"> |
+| <img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261216" alt="Anime character sheet" width="100%"> | <img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261216" alt="City poster" width="100%"> | <img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261216" alt="Portrait photography" width="100%"> | <img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261216" alt="Everyday photography" width="100%"> |
 
 | Illustration | Sticker art | Product design | Automotive visuals |
 | --- | --- | --- | --- |
-| <img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261215" alt="Papercut illustration" width="100%"> | <img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261215" alt="Sticker art" width="100%"> | <img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261215" alt="Product design" width="100%"> | <img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261215" alt="Automotive visuals" width="100%"> |
+| <img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261216" alt="Papercut illustration" width="100%"> | <img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261216" alt="Sticker art" width="100%"> | <img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261216" alt="Product design" width="100%"> | <img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261216" alt="Automotive visuals" width="100%"> |
 
 | Game art | Interior design | Portrait theme |
 | --- | --- | --- |
-| <img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261215" alt="Game art" width="100%"> | <img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261215" alt="Interior design" width="100%"> | <img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261215" alt="Portrait theme" width="100%"> |
+| <img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261216" alt="Game art" width="100%"> | <img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261216" alt="Interior design" width="100%"> | <img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261216" alt="Portrait theme" width="100%"> |
 
 > Adult-oriented categories are not shown here.
 
