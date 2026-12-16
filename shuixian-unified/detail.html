@@ -11,8 +11,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;900&family=Noto+Sans+SC:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;900&family=Noto+Sans+SC:wght@400;700&family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;900&family=Noto+Sans+SC:wght@400;700&family=DM+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="css/base.css?v=84">
-<link rel="stylesheet" href="css/features.css?v=84">
+<link rel="stylesheet" href="css/base.css?v=85">
+<link rel="stylesheet" href="css/features.css?v=85">
 <style>
 .detail-panel{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--surface);
   border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);margin-top:8px}
@@ -66,9 +66,9 @@
   </div></section>
 </main>
 <div id="footerHost"></div>
-<script src="js/base.js?v=84"></script>
-<script src="js/i18n.js?v=84"></script>
-<script src="js/features.js?v=84"></script>
+<script src="js/base.js?v=85"></script>
+<script src="js/i18n.js?v=85"></script>
+<script src="js/features.js?v=85"></script>
 <script>
 App.init({ page:'detail', onReady:function(){
   const D = App.D;
@@ -192,7 +192,13 @@ App.init({ page:'detail', onReady:function(){
     if (App.isFav(s.id)) fb.classList.add('on'), fb.innerHTML = heart + ' ' + esc(FX.t('fav_added'));
     fb.addEventListener('click', function(){ const on = App.toggleFav(s.id); this.classList.toggle('on', on); this.innerHTML = heart + ' ' + esc(on ? FX.t('fav_added') : FX.t('fav_add')); });
     $('#moreCat').href = 'gallery.html?cat=' + encodeURIComponent(s.category) + seedQ;
-    const rel = D.samples.filter(x => x.category === s.category && x.id !== s.id).slice(0, 8);
+    // 同类推荐：同分类里随机抽 8 条（每次打开都重新洗牌，不再固定取列表前 8 条）
+    const relPool = D.samples.filter(x => x.category === s.category && x.id !== s.id);
+    for (let i = relPool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [relPool[i], relPool[j]] = [relPool[j], relPool[i]];
+    }
+    const rel = relPool.slice(0, 8);
     if (rel.length) App.renderCards(rel, $('#related')); else $('#related').innerHTML = '<div class="empty">' + esc(FX.t('empty_related')) + '</div>';
   }
 

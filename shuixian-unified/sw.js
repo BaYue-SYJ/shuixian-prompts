@@ -8,7 +8,7 @@
      · R2 图片：cache-first 并按条数修剪，避免无限膨胀
    更新：改动静态资源后递增 CACHE 版本号即可触发换新
    ========================================================= */
-const VERSION = 'sx-v84';
+const VERSION = 'sx-v85';
 const SHELL = VERSION + '-shell';
 const DATA = VERSION + '-data';
 const IMG = 'sx-img-v1';          // 图片缓存不跟版本走：发版不该让用户重下几百张图
@@ -29,15 +29,15 @@ const PRECACHE = [
   './images/icon-192.png',
   './images/icon-512.png',
   './images/wechat-qr.jpg',
-  './css/base.css?v=84',
-  './css/features.css?v=84',
-  './js/i18n.js?v=84',
-  './js/base.js?v=84',
-  './js/features.js?v=84',
-  './components/header.html?v=84',
-  './components/footer.html?v=84',
-  './components/lightbox.html?v=84',
-  './components/modals.html?v=84',
+  './css/base.css?v=85',
+  './css/features.css?v=85',
+  './js/i18n.js?v=85',
+  './js/base.js?v=85',
+  './js/features.js?v=85',
+  './components/header.html?v=85',
+  './components/footer.html?v=85',
+  './components/lightbox.html?v=85',
+  './components/modals.html?v=85',
   // 数据文件不进预缓存：入口请求带 ?v= 版本串，由运行时 DATA 缓存（network-first）负责
 ];
 

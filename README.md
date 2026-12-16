@@ -4,9 +4,9 @@
 
 # 水仙的 AI 提示词
 
-**5,848 条中文 AI 绘画提示词：按主题探索、快速搜索、复制即用。**
+**5,785 条中文 AI 绘画提示词：按主题探索、快速搜索、复制即用。**
 
-12 大类 · 80 个细分主题 · 中英双语 · 无需登录
+11 大类 · 79 个细分主题 · 中英双语 · 无需登录
 
 [在线逛画廊](https://prompt.qqsrc.com/) · [功能介绍](#功能) · [本地运行与部署](#本地运行与部署) · [English](README.en.md)
 
@@ -16,7 +16,7 @@
 
 </div>
 
-<img src="docs/screenshots/features/01-home.png?v=20261217" alt="水仙提示词花园首页" width="100%">
+<img src="docs/screenshots/features/01-home.png?v=20261218" alt="水仙提示词花园首页" width="100%">
 
 ## 项目简介
 
@@ -30,20 +30,20 @@
 
 ### 按主题发现灵感
 
-- **12 大类、80 个细分主题**：显示实时条数，桌面和平板上细分主题完整换行，手机上可横向浏览。
+- **11 大类、79 个细分主题**：显示实时条数，桌面和平板上细分主题完整换行，手机上可横向浏览。
 - **快速搜索**：支持模糊匹配、标签和 ID 搜索，也支持拼音首字母，例如输入 `sbpk` 查找“赛博朋克”。
 - **组合筛选**：按分类、媒介、风格、色调筛选，并可只看已收藏、已备注或用过的提示词。
 - **多种浏览方式**：瀑布流或列表显示，可按最新、最热或随机排序。
 
 | 桌面端：细分主题完整换行 | 平板端：分类与小类自适应 |
 | --- | --- |
-| <img src="docs/screenshots/features/category-nav-desktop.png?v=20261216" alt="桌面端画廊分类导航" width="100%"> | <img src="docs/screenshots/features/category-nav-tablet.png?v=20261216" alt="平板端画廊分类导航" width="100%"> |
+| <img src="docs/screenshots/features/category-nav-desktop.png?v=20261218" alt="桌面端画廊分类导航" width="100%"> | <img src="docs/screenshots/features/category-nav-tablet.png?v=20261218" alt="平板端画廊分类导航" width="100%"> |
 
 | 手机端：当前分类 | 手机端：横向继续浏览 |
 | --- | --- |
-| <img src="docs/screenshots/features/category-nav-mobile.png?v=20261216" alt="手机端分类栏当前视图" width="100%"> | <img src="docs/screenshots/features/category-nav-mobile-next.png?v=20261216" alt="手机端横向浏览后续细分主题" width="100%"> |
+| <img src="docs/screenshots/features/category-nav-mobile.png?v=20261218" alt="手机端分类栏当前视图" width="100%"> | <img src="docs/screenshots/features/category-nav-mobile-next.png?v=20261218" alt="手机端横向浏览后续细分主题" width="100%"> |
 
-<img src="docs/screenshots/showcase/gallery.png?v=20261217" alt="新画廊布局与提示词卡片示例" width="100%">
+<img src="docs/screenshots/showcase/gallery.png?v=20261218" alt="新画廊布局与提示词卡片示例" width="100%">
 
 ### 复制、收藏与整理
 
@@ -52,9 +52,9 @@
 - **收藏合集**：创建多个合集、整理顺序、跨合集移动，也可以导出或导入 JSON、Markdown、CSV。
 - **个人标记**：添加备注、记录使用状态；数据保存在本机浏览器。
 
-| 标签筛选 | 上海城市海报详情 · ID #3276 | 收藏合集 |
+| 标签筛选 | 上海城市海报详情 · ID #3216 | 收藏合集 |
 | --- | --- | --- |
-| <img src="docs/screenshots/features/03-facets.png?v=20261217" alt="媒介、风格和色调筛选" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261217" alt="上海文化旅游海报作品详情，ID 3276" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261217" alt="多合集收藏管理" width="100%"> |
+| <img src="docs/screenshots/features/03-facets.png?v=20261218" alt="媒介、风格和色调筛选" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261218" alt="上海文化旅游海报作品详情，ID 3216" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261218" alt="多合集收藏管理" width="100%"> |
 
 ### 轻量、响应式的体验
 
@@ -67,11 +67,11 @@
 
 | 首页 | 命令面板 |
 | --- | --- |
-| <img src="docs/screenshots/features/01-home.png?v=20261217" alt="首页" width="100%"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261217" alt="命令面板" width="100%"> |
+| <img src="docs/screenshots/features/01-home.png?v=20261218" alt="首页" width="100%"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261218" alt="命令面板" width="100%"> |
 
 | English home | 手机端导航 |
 | --- | --- |
-| <img src="docs/screenshots/features/10-english-home.png?v=20261217" alt="英文首页" width="100%"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261217" alt="手机端导航菜单" width="100%"> |
+| <img src="docs/screenshots/features/10-english-home.png?v=20261218" alt="英文首页" width="100%"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261218" alt="手机端导航菜单" width="100%"> |
 
 ### 提示词效果示例
 
@@ -79,15 +79,15 @@
 
 | 动漫角色设定 | 海报设计 | 人像摄影 | 生活抓拍 |
 | --- | --- | --- | --- |
-| <img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261216" alt="动漫角色设定" width="100%"> | <img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261216" alt="城市海报" width="100%"> | <img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261216" alt="人像摄影" width="100%"> | <img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261216" alt="生活抓拍" width="100%"> |
+| <img src="docs/screenshots/showcase/cat-01-anime-rolesheet.jpg?v=20261218" alt="动漫角色设定" width="100%"> | <img src="docs/screenshots/showcase/cat-02-poster-singapore.jpg?v=20261218" alt="城市海报" width="100%"> | <img src="docs/screenshots/showcase/cat-03-portrait-fashion.jpg?v=20261218" alt="人像摄影" width="100%"> | <img src="docs/screenshots/showcase/cat-04-snapshot.jpg?v=20261218" alt="生活抓拍" width="100%"> |
 
 | 插画艺术 | 表情贴纸 | 产品设计 | 汽车视觉 |
 | --- | --- | --- | --- |
-| <img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261216" alt="剪纸插画" width="100%"> | <img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261216" alt="表情贴纸" width="100%"> | <img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261216" alt="文创产品" width="100%"> | <img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261216" alt="汽车视觉" width="100%"> |
+| <img src="docs/screenshots/showcase/cat-05-illustration-papercut.jpg?v=20261218" alt="剪纸插画" width="100%"> | <img src="docs/screenshots/showcase/cat-06-sticker.jpg?v=20261218" alt="表情贴纸" width="100%"> | <img src="docs/screenshots/showcase/cat-07-product-fridge.jpg?v=20261218" alt="文创产品" width="100%"> | <img src="docs/screenshots/showcase/cat-08-car-poster.jpg?v=20261218" alt="汽车视觉" width="100%"> |
 
 | 游戏美术 | 空间设计 | 人物主题 |
 | --- | --- | --- |
-| <img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261216" alt="游戏机甲" width="100%"> | <img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261216" alt="空间设计" width="100%"> | <img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261216" alt="人物主题" width="100%"> |
+| <img src="docs/screenshots/showcase/cat-09-game-mecha.jpg?v=20261218" alt="游戏机甲" width="100%"> | <img src="docs/screenshots/showcase/cat-10-interior.jpg?v=20261218" alt="空间设计" width="100%"> | <img src="docs/screenshots/showcase/cat-11-xiaolan.jpg?v=20261218" alt="人物主题" width="100%"> |
 
 > 成人向分类不在此处展示。
 
