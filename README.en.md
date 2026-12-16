@@ -4,9 +4,9 @@
 
 # Shuixian AI Prompts
 
-**5,736 Chinese AI art prompts. Explore by theme, search quickly, and copy what inspires you.**
+**5,848 Chinese AI art prompts. Explore by theme, search quickly, and copy what inspires you.**
 
-12 main categories · 79 subcategories · Chinese and English · No account required
+12 main categories · 80 subcategories · Chinese and English · No account required
 
 [Browse the gallery](https://prompt.qqsrc.com/) · [Features](#features) · [Run and deploy](#run-locally-and-deploy) · [简体中文](README.md)
 
@@ -16,7 +16,7 @@
 
 </div>
 
-<img src="docs/screenshots/features/01-home.png?v=20261216" alt="Shuixian prompt garden home page" width="100%">
+<img src="docs/screenshots/features/01-home.png?v=20261217" alt="Shuixian prompt garden home page" width="100%">
 
 ## About
 
@@ -30,7 +30,7 @@ The site is fully static. No registration or site account is required. Favorites
 
 ### Find ideas by theme
 
-- **12 main categories and 79 subcategories**, with live counts. Subcategories wrap on desktop and tablet, and scroll horizontally on phones.
+- **12 main categories and 80 subcategories**, with live counts. Subcategories wrap on desktop and tablet, and scroll horizontally on phones.
 - **Fast search** with fuzzy matching, tags, IDs, and pinyin initials. For example, type `sbpk` to find “赛博朋克”.
 - **Combined filters** for category, medium, style, and color, plus saved, noted, or previously used prompts.
 - **Multiple views and sorting**: masonry or list, sorted by newest, most liked, or random.
@@ -43,7 +43,7 @@ The site is fully static. No registration or site account is required. Favorites
 | --- | --- |
 | <img src="docs/screenshots/features/category-nav-mobile.png?v=20261216" alt="Mobile category row" width="100%"> | <img src="docs/screenshots/features/category-nav-mobile-next.png?v=20261216" alt="Additional mobile subcategories after scrolling" width="100%"> |
 
-<img src="docs/screenshots/showcase/gallery.png?v=20261216" alt="Updated gallery layout and prompt card examples" width="100%">
+<img src="docs/screenshots/showcase/gallery.png?v=20261217" alt="Updated gallery layout and prompt card examples" width="100%">
 
 ### Copy, save, and organize
 
@@ -52,9 +52,9 @@ The site is fully static. No registration or site account is required. Favorites
 - **Collections** with multiple boards, reordering, moving prompts between boards, and JSON, Markdown, or CSV import and export.
 - **Personal notes and usage markers** stored locally in the current browser.
 
-| Faceted filters | Chinese city poster details · ID #3843 | Collections |
+| Faceted filters | Shanghai city poster details · ID #3276 | Collections |
 | --- | --- | --- |
-| <img src="docs/screenshots/features/03-facets.png?v=20261216" alt="Medium, style, and color filters" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261216" alt="Chinese city landmark poster prompt, ID 3843" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261216" alt="Multiple prompt collections" width="100%"> |
+| <img src="docs/screenshots/features/03-facets.png?v=20261217" alt="Medium, style, and color filters" width="100%"> | <img src="docs/screenshots/features/07-detail.png?v=20261217" alt="Shanghai cultural tourism poster prompt, ID 3276" width="100%"> | <img src="docs/screenshots/features/08-collections.png?v=20261217" alt="Multiple prompt collections" width="100%"> |
 
 ### A responsive, lightweight experience
 
@@ -67,11 +67,11 @@ The site is fully static. No registration or site account is required. Favorites
 
 | Home page | Command palette |
 | --- | --- |
-| <img src="docs/screenshots/features/01-home.png?v=20261216" alt="Home page" width="100%"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261216" alt="Command palette" width="100%"> |
+| <img src="docs/screenshots/features/01-home.png?v=20261217" alt="Home page" width="100%"> | <img src="docs/screenshots/features/02-command-palette.png?v=20261217" alt="Command palette" width="100%"> |
 
 | English home | Mobile navigation |
 | --- | --- |
-| <img src="docs/screenshots/features/10-english-home.png?v=20261216" alt="English home page" width="100%"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261216" alt="Mobile navigation menu" width="100%"> |
+| <img src="docs/screenshots/features/10-english-home.png?v=20261217" alt="English home page" width="100%"> | <img src="docs/screenshots/features/16-mobile-nav.png?v=20261217" alt="Mobile navigation menu" width="100%"> |
 
 ### Prompt examples
 

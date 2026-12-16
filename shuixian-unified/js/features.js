@@ -1,5 +1,5 @@
 /* =========================================================
-   水仙 · 提示词花园 — features.js
+   水仙的AI提示词 — features.js
    在 base.js 之后加载，订阅 App 的 'sx:ready' 事件后自动装配新功能：
      · 变量填空（解析 {argument name="x" default="y"}）→ 填完复制成品
      · 标签分面（媒介 / 风格 / 色调 三类横切标签，从正文自动提取）
@@ -1022,6 +1022,7 @@
           if (box) box.focus(); else openPalette();
           break;
         }
+        
         case 't': case 'T': { const b = $('#themeBtn'); if (b) b.click(); break; }
         case '?': openHelp(); break;
         case 'ArrowLeft': if (lbOpen) lbNav(-1); break;

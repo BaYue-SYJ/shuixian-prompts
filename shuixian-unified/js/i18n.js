@@ -1,6 +1,6 @@
 /* =========================================================
    水仙 · 提示词花园 — i18n.js
-   全站 UI 文案（中/英）+ 79 个分类名的英文映射。
+   全站 UI 文案（中/英）+ 80 个分类名的英文映射。
    在 features.js 之前加载；由 features.js 读取 window.SX_I18N。
      · ui.zh / ui.en ：界面文案（值可含少量 HTML，如 <b> / <br>）
      · cat          ：中文分类名 → 英文名（仅用于「显示」，URL 与数据仍用中文）
@@ -9,7 +9,7 @@
    带 {n} / {q} / {name} 的文案用 FX.tf(key, {...}) 格式化。
    ========================================================= */
 window.SX_I18N = {
-  /* ---------- 分类名英文映射（12 大类 + 79 小类去重） ---------- */
+  /* ---------- 分类名英文映射（12 大类 + 80 小类去重） ---------- */
   cat: {
     // 12 大类
     "（大凶）": "Bombshell",
@@ -24,12 +24,13 @@ window.SX_I18N = {
     "游戏": "Games",
     "建筑空间场景": "Architecture & Scenes",
     "晓兰": "Xiaolan",
-    // 79 小类
+    // 80 小类
     "媚眼诱惑": "Seductive Gaze",
     "不漏诱惑": "Suggestive · Covered",
     "大凶美女": "Bombshell Beauty",
     "古风大凶美女": "Ancient-style Bombshell",
     "二次元大凶美女": "Anime Bombshell",
+  "多图大凶": "Multi-image Bombshell",
     "证件照": "ID Photo",
     "高端男性杂志": "Men's Fashion Editorial",
     "高端女性杂志": "Women's Fashion Editorial",
@@ -209,7 +210,7 @@ se_recent: "最近搜索", se_hot: "大家都在搜", se_tags: "按标签逛", s
       de_nf_title: "没有找到这条提示词", de_nf_back: "返回画廊",
       de_nf_sub: "在数据集里不存在，可能已被移除，或链接里的编号有误。回画廊重新找，或用搜索框按关键词 / ID 搜索。",
       /* --- 页面：关于 --- */
-      ab_eyebrow: "About", ab_h1: "关于水仙的提示词花园", ab_sub: "一个慢慢长起来的中文 AI 图像提示词合集",
+      ab_eyebrow: "About", ab_h1: "关于水仙的AI提示词", ab_sub: "一个慢慢长起来的中文 AI 图像提示词合集",
       ab_lead: "「水仙的AI提示词」是一个持续收集、整理的中文 AI 图像生成提示词花园。我们把散落在各处的好句子按主题分门别类，让想出图的人能更快找到合适的那一句话。",
       ab_h2_what: "我们做了什么",
       ab_p_what: "提示词是和 AI 绘画模型沟通的语言。一句好的提示词，往往决定了出图的质量和风格。我们从大量实践里筛选出表达清晰、可复用、风格鲜明的提示词，并为每条标注了分类与预览图，方便你按场景检索。",
@@ -219,7 +220,7 @@ se_recent: "最近搜索", se_hot: "大家都在搜", se_tags: "按标签逛", s
       ab_h2_rights: "图片与版权",
       ab_p_rights: "所有预览图托管于 Cloudflare R2 公共存储，仅用于提示词效果展示。提示词与图片版权归原作者所有，本站点仅作整理与展示，<b>仅供学习交流，请勿用于商业用途</b>。",
       ab_h2_oss: "开源",
-      ab_p_oss: "提示词数据集和站点代码都公开在 GitHub 上。数据集按 12 个大类、79 个小类整理，每条包含标题、完整提示词、图片地址与分类；站点是纯静态页面，不依赖后端，可以直接部署。欢迎用 Issue 补充提示词、报告坏图，或者 Fork 一份做自己的版本。",
+      ab_p_oss: "提示词数据集和站点代码都公开在 GitHub 上。数据集按 12 个大类、80 个小类整理，每条包含标题、完整提示词、图片地址与分类；站点是纯静态页面，不依赖后端，可以直接部署。欢迎用 Issue 补充提示词、报告坏图，或者 Fork 一份做自己的版本。",
       ab_oss_btn: "查看 GitHub 仓库",
       ab_h2_contact: "联系我们",
       ab_p_contact: "想投稿好提示词、纠错、或者聊聊想法？欢迎通过以下方式找到我们：",
@@ -366,7 +367,7 @@ se_recent: "Recent", se_hot: "Trending", se_tags: "Browse by tag", se_none: "Non
       de_nf_title: "Prompt not found", de_nf_back: "Back to gallery",
       de_nf_sub: "is not in the dataset — it may have been removed, or the id in the link is wrong. Go back to the gallery, or search by keyword / ID.",
       /* --- Page: about --- */
-      ab_eyebrow: "About", ab_h1: "About this prompt garden", ab_sub: "A Chinese AI image prompt collection, growing slowly",
+      ab_eyebrow: "About", ab_h1: "About Daffodil's AI Prompts", ab_sub: "A Chinese AI image prompt collection, growing slowly",
       ab_lead: "“Daffodil's AI Prompts” is a steadily growing garden of Chinese AI image generation prompts. We sort good lines scattered across the web by theme, so anyone who wants to make images can find the right one faster.",
       ab_h2_what: "What we do",
       ab_p_what: "Prompts are how you talk to an image model. A good prompt often decides the quality and style of the result. From a lot of hands-on practice we picked prompts that are clear, reusable and distinctive, and tagged each with a category and a preview image so you can search by scenario.",
@@ -376,7 +377,7 @@ se_recent: "Recent", se_hot: "Trending", se_tags: "Browse by tag", se_none: "Non
       ab_h2_rights: "Images & copyright",
       ab_p_rights: "All preview images are hosted on Cloudflare R2 public storage and are used only to show prompt results. Prompts and images remain the property of their original authors; this site only collects and displays them, <b>for learning and sharing — please do not use commercially</b>.",
       ab_h2_oss: "Open source",
-      ab_p_oss: "The prompt dataset and this site are both public on GitHub. The dataset is organised into 12 categories and 79 subcategories — each entry carries a title, the full prompt, an image URL and its category. The site is plain static pages with no backend, so it can be deployed anywhere. Issues for new prompts or broken images are welcome — feel free to fork it for your own collection.",
+      ab_p_oss: "The prompt dataset and this site are both public on GitHub. The dataset is organised into 12 categories and 80 subcategories — each entry carries a title, the full prompt, an image URL and its category. The site is plain static pages with no backend, so it can be deployed anywhere. Issues for new prompts or broken images are welcome — feel free to fork it for your own collection.",
       ab_oss_btn: "View on GitHub",
       ab_h2_contact: "Contact us",
       ab_p_contact: "Want to submit a great prompt, report a mistake, or just say hi? Find us here:",
